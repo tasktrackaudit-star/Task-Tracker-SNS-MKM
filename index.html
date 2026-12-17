@@ -828,6 +828,73 @@
   .on-phone .btn-rem{display:flex}
   .rp-line{display:flex;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
   .rp-line:last-child{border-bottom:none}.rp-line span{flex:0 0 110px;color:var(--muted)}.rp-line strong{flex:1;font-weight:600;overflow-wrap:anywhere}
+
+  /* ═══════════ PHASE 5: NEW LOOK ═══════════ */
+  :root{--bg:#f5f7fb;--border:#e1e6ef;--muted:#5d6779;--radius:14px;--shadow:0 1px 2px rgba(15,32,68,.05),0 4px 14px rgba(15,32,68,.04)}
+  html{scrollbar-color:#c3ccdb transparent}
+  .sidebar{background:#0f2044}
+  .nav-item{margin:1px .7rem;width:calc(100% - 1.4rem);padding:.58rem .8rem;border-radius:9px;border-left:none;color:rgba(255,255,255,.78)}
+  .nav-item.active{background:var(--accent);color:var(--navy);font-weight:700}
+  .nav-item.active svg{opacity:1}
+  .nav-section{color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.04em;text-transform:none;font-weight:600;padding:.9rem 1.4rem .35rem}
+  .nav-group{max-height:900px}
+  .sidebar-user-role,.sidebar-brand-text span{color:rgba(255,255,255,.65)}
+  .btn-logout{color:rgba(255,255,255,.75);min-height:38px}
+  .page-title{font-size:1.5rem;letter-spacing:-.02em}
+  .chip{background:#fff;color:var(--navy);border:1px solid var(--border);font-weight:600}
+  .card,.chart-card,.ann-card,.filter-bar,.vr-filter-bar,.stat-card,.daily-stat,.daily-col-card{border:1px solid var(--border)}
+  .stat-card{border-left-width:1px!important;border-left-color:var(--border)!important;border-radius:14px}
+  .stat-label,.daily-stat-label,.filter-group label,.form-group label{text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:600}
+  .stat-label,.daily-stat-label,.filter-group label{color:var(--muted)}
+  .stat-value{font-weight:700;font-variant-numeric:tabular-nums}
+  .card-title,.chart-title{font-size:1rem;font-weight:700}
+  .form-header{background:#fff;border-bottom:1px solid var(--border)}
+  .form-header h2{color:var(--navy)}.form-header p{color:var(--muted);font-size:.86rem}
+  .form-group input,.form-group select,.form-group textarea,.filter-group select,.filter-group input,.ms-trigger{background-color:#fff;border-radius:10px}
+  .btn-primary,.btn-save,.btn-secondary,.btn-filter,.btn-add{border-radius:10px;min-height:42px}
+  .btn-export{border-radius:9px;background:#fff;color:#1b6b31;border:1.5px solid #b9d9c1}
+  .btn-export:hover{background:#eef8f0}
+  .btn-export[style*="#25d366"]{color:#fff;border-color:#1fb457}
+  .btn-export[style*="#c0392b"]{color:#fff;border-color:#a93226}
+  .table-wrap{border:1px solid var(--border);border-radius:12px}
+  .table-wrap:empty{border:none}
+  .page table thead th{background:#eef2f8!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;font-weight:700!important;border-color:var(--border)!important}
+  .page table tbody tr:last-child{border-bottom:none}
+  .page table tbody td{padding-top:.7rem;padding-bottom:.7rem}
+  #page-attendance th[style*="#7c3aed"]{background:#ede9fe!important}#page-attendance th[style*="#d97706"]{background:#fef3c7!important}
+  .badge{font-weight:600;font-size:.76rem}
+  .cal-cell{border:1px solid var(--border)}
+  .daily-col-header{border-radius:0}
+  .daily-col-header.updated{background:#e7f5ea;color:#145523}.daily-col-header.not-updated{background:#fdebea;color:#842029}
+  .daily-col-header .hcount{background:rgba(255,255,255,.75)!important;color:inherit}
+  .master-tab,.leave-tab{border-radius:10px}
+  .auth-box{border-radius:18px}
+  :focus-visible{outline:3px solid rgba(37,87,167,.45);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media(max-width:768px){.table-wrap{border:none;border-radius:0}.form-header{padding-bottom:.9rem}
+    .nav-item{margin:1px .5rem;width:calc(100% - 1rem)}}
+
+  /* ═══════════ PHASE 4: PENDING REPORT, PERSON REPORT ═══════════ */
+  .pr-tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+  .pr-tabs button{min-height:44px;padding:.5rem 1.1rem;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-family:inherit;font-size:.9rem;font-weight:700;color:var(--muted);cursor:pointer}
+  .pr-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pr-acts{display:flex;justify-content:flex-start;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+  .pr-btn{min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:var(--navy);font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+  .pr-btn.main{background:var(--accent);border-color:var(--accent)}
+  .pr-btn.wa{background:#e9f9ef;border-color:#a9e2bd;color:#0f6b33}
+  .pr-btn.sm{min-height:38px;padding:.3rem .7rem;font-size:.8rem}
+  .pr-btn:disabled{opacity:.5;cursor:not-allowed}
+  .pr-days{display:inline-flex;flex-wrap:wrap;gap:.25rem}
+  .pr-days span{background:#fdebea;color:#842029;border-radius:7px;padding:.1rem .45rem;font-size:.76rem;font-weight:600;white-space:nowrap}
+  .pr-note{background:#fff8e6;border:1px solid #f3dca0;border-radius:10px;padding:.75rem 1rem;font-size:.86rem;line-height:1.6;color:#6b4e00;margin-bottom:1rem}
+  .pr-note:empty{display:none}
+  .pr-row{display:flex;gap:.4rem;flex-wrap:wrap}
+  body.is-hr .nav-item:not(.hr-ok),body.is-hr .nav-section,body.is-hr .m-nav button:not(.hr-ok){display:none!important}
+  .hr-only{display:none}
+  body.is-hr .nav-item.hr-only,body.is-admin .nav-item.hr-only{display:flex}
+  @media(max-width:768px){#page-pendingReport .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#page-pendingReport .filter-group:has(select){grid-column:1/-1}#page-pendingReport .filter-group{min-width:0!important}
+    #page-pendingReport .filter-group input{width:100%;min-width:0}.pr-acts .pr-btn{flex:1 1 100%;justify-content:center}.pr-tabs button{flex:1}
+    table.m-cards .pr-row{justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -1046,7 +1113,7 @@
       <button class="nav-item" onclick="showPage('dueDateForm')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/><line x1="12" y1="13" x2="12" y2="17"/><line x1="10" y1="15" x2="14" y2="15"/></svg>Due Date Form
       </button>
-      <button class="nav-item" onclick="showPage('leaveForm')">
+      <button class="nav-item hr-ok" onclick="showPage('leaveForm')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><line x1="17" y1="11" x2="17" y2="17"/><line x1="14" y1="14" x2="20" y2="14"/></svg>Leave Form
       </button>
       <button class="nav-item" onclick="showPage('assets')">
@@ -1058,6 +1125,9 @@
         Reports <span class="nav-section-arrow" id="nav-arr-reports">▾</span>
       </div>
       <div class="nav-group" id="nav-group-reports">
+        <button class="nav-item hr-only hr-ok" onclick="showPage('pendingReport')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.500" cy="7" r="4"/><line x1="18" y1="8" x2="18" y2="13"/><line x1="18" y1="17" x2="18.010" y2="17"/></svg>Pending Entries
+        </button>
         <button class="nav-item" onclick="showPage('ownerReport')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>Task Status Report
         </button>
@@ -1412,7 +1482,6 @@
             Daily Entry Report — All Auditors
           </div>
           <span style="font-size:.82rem;color:var(--muted);font-weight:600" id="daily-date-label"></span>
-          <button class="btn-export admin-only" id="whatsapp-share-btn" onclick="shareReportWhatsApp()" style="background:#25d366" title="Share via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.57a.5.5 0 00.611.611l5.708-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.187-1.449l-.371-.22-3.387.875.893-3.267-.241-.388A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Share Report</button>
         </div>
         <div id="daily-admin-warn" style="display:none;margin-top:.7rem;font-size:.78rem;background:var(--red-soft);color:#842029;padding:.5rem .8rem;border-radius:6px;font-weight:600">
           🔒 This report is visible to administrators only.
@@ -2475,6 +2544,31 @@
     </div>
 
 
+    <!-- ═══ PENDING ENTRIES AND PERSON REPORT (admin, HR) ═══ -->
+    <div class="page" id="page-pendingReport">
+      <div class="pr-tabs"><button data-t="pending" onclick="prShowTab('pending')">Pending Entries</button><button data-t="person" onclick="prShowTab('person')">Person Report</button></div>
+      <div id="pr-pending">
+        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group"><label>From</label><input type="date" id="pr-from" onchange="renderPending()"></div><div class="filter-group"><label>To</label><input type="date" id="pr-to" onchange="renderPending()"></div><div class="filter-group"><label>Firm</label><select id="pr-firm" onchange="renderPending()"><option value="">All Firms</option><option>SNS</option><option>MKM</option></select></div></div>
+        <div class="stats-grid" id="pr-kpi" style="grid-template-columns:repeat(4,1fr)"></div>
+        <div class="pr-acts">
+          <button class="pr-btn main" id="pr-all" onclick="prInform()">Inform everyone in the app</button>
+          <button class="pr-btn wa" id="pr-group" onclick="prGroup()">Share list on WhatsApp</button>
+          <button class="pr-btn" id="pr-excel" onclick="prExcel()">Excel</button>
+        </div>
+        <div class="pr-note" id="pr-note"></div>
+        <div class="card"><div class="card-title">Who has not added an entry</div><div class="table-wrap" id="pr-table"></div></div>
+      </div>
+      <div id="pr-person" style="display:none">
+        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group" style="min-width:200px"><label>Person</label><select id="ps-person" onchange="renderPerson()"></select></div><div class="filter-group"><label>From</label><input type="date" id="ps-from" onchange="renderPerson()"></div><div class="filter-group"><label>To</label><input type="date" id="ps-to" onchange="renderPerson()"></div></div>
+        <div class="pr-acts">
+          <button class="pr-btn main" id="ps-pdf" onclick="psPdf()">Share PDF</button>
+          <button class="pr-btn" id="ps-excel" onclick="psExcel()">Share Excel</button>
+          <button class="pr-btn wa" id="ps-wa" onclick="psWhatsApp()">Summary on WhatsApp</button>
+        </div>
+        <div id="ps-out"></div>
+      </div>
+    </div>
+
     <!-- ═══ REMINDERS & HOLIDAYS (admin) ═══ -->
     <div class="page" id="page-reminders">
       <div class="card"><div class="card-title">Reminder Status</div><div id="rp-status"></div></div>
@@ -2499,7 +2593,7 @@
           <button class="btn-save" onclick="downloadBackup('full')">Full Backup</button>
           <button class="btn-secondary" onclick="downloadBackup('excel')">Excel Copy</button>
         </div>
-        <p style="font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.9rem"><strong style="color:var(--red)">Full Backup contains passwords.</strong> Do not share it. The Excel Copy has no passwords or photos.</p>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.9rem"><strong style="color:var(--red)">Full Backup contains the passwords saved in Parties.</strong> Do not share it. The Excel Copy has no passwords or photos.</p>
         <div id="backup-result" style="font-size:.82rem;margin-top:.6rem"></div>
       </div>
       <div class="card">
@@ -2566,8 +2660,8 @@
     <button data-n="home" onclick="showPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
     <button data-n="tickets" onclick="showPage('tickets')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>Tickets</button>
     <button class="m-add" onclick="openQuickEntry()"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></i>Entry</button>
-    <button data-n="reports" onclick="openReportSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
-    <button data-n="menu" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>Menu</button>
+    <button data-n="reports" class="hr-ok" onclick="openReportSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+    <button data-n="menu" class="hr-ok" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>Menu</button>
   </div>
   <div class="m-sheet" id="m-sheet" onclick="if(event.target===this)closeReportSheet()"><div class="m-sheet-box"><h3>Reports</h3><div id="m-sheet-list"></div></div></div>
 </div>
@@ -2608,21 +2702,27 @@ function persistSbConfig(c) { localStorage.setItem(SB_CONF_KEY, JSON.stringify(c
 let SB_CACHE = { global: null, users: null };
 let _prevGlobal = null;
 
+// ── Sign in token: sent with every request, so the database knows who is asking ──
+const TOKEN_KEY = 'dtt_token';
+function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+function sbHeaders(extra) {
+  const c = getSbConfig(), t = getToken();
+  return { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key, 'Content-Type': 'application/json', ...(t ? { 'x-tracker-token': t } : {}), ...(extra || {}) };
+}
+const USER_COLS = 'username,name,auditor_name,role,disabled,reset_requested,firm,leader_config';
+
 // ── Supabase REST API helper ──
 async function sbApi(method, table, opts = {}) {
   const c = getSbConfig();
   if (!c) throw new Error('No Supabase config');
+  if (method === 'DELETE') await checkSignedIn();
   let url = c.url.replace(/\/$/, '') + '/rest/v1/' + table;
   const params = new URLSearchParams();
   if (opts.filter) Object.entries(opts.filter).forEach(([k,v]) => params.set(k, v));
   const qs = params.toString();
   if (qs) url += '?' + qs;
 
-  const headers = {
-    'apikey': c.key,
-    'Authorization': 'Bearer ' + c.key,
-    'Content-Type': 'application/json',
-  };
+  const headers = sbHeaders();
   if (method === 'POST')  headers['Prefer'] = opts.prefer || 'return=minimal';
   if (method === 'PATCH') headers['Prefer'] = opts.prefer || 'return=minimal';
   if (method === 'DELETE') headers['Prefer'] = 'return=minimal';
@@ -2634,6 +2734,8 @@ async function sbApi(method, table, opts = {}) {
   });
   if (!res.ok) {
     const txt = await res.text();
+    if (txt.includes('TRACKER_SIGN_IN')) { sessionEnded(); throw new Error('Please sign in again.'); }
+    if (txt.includes('row-level security')) throw new Error('You are not allowed to do this, or your sign in has ended. Refresh the page and try again.');
     throw new Error(`Supabase ${method} ${table}: ${txt}`);
   }
   // 204 = No Content, 201 = Created, 200 = OK
@@ -2658,14 +2760,7 @@ async function fetchAllPages(table) {
     const url = c.url.replace(/\/$/, '') + '/rest/v1/' + table;
     const res = await fetch(url, {
       method: 'GET',
-      headers: {
-        'apikey': c.key,
-        'Authorization': 'Bearer ' + c.key,
-        'Content-Type': 'application/json',
-        'Range': `${from}-${from + PAGE_SIZE - 1}`,
-        'Range-Unit': 'items',
-        'Prefer': 'count=none'
-      }
+      headers: sbHeaders({ 'Range': `${from}-${from + PAGE_SIZE - 1}`, 'Range-Unit': 'items', 'Prefer': 'count=none' })
     });
     if (res.status === 416) break;   // past the last record
     if (!res.ok) throw new Error('Could not load ' + table.split('?')[0] + ' (' + res.status + ')');
@@ -2681,6 +2776,7 @@ async function fetchAllPages(table) {
 // ── Load all data from Supabase ──
 // DATA SAFETY: one definite update, checked. Never delete + re-insert.
 async function sbUpdate(table, where, body) {
+  if (table === 'users') where += '&select=' + USER_COLS;
   const rows = await sbApi('PATCH', table + '?' + where, { body, prefer: 'return=representation' });
   if (!rows || !rows.length) throw new Error('The database did not update this record. Nothing was lost. Please refresh and try again.');
   return rows;
@@ -2712,7 +2808,7 @@ async function loadAllFromSupabase() {
     load('sub tasks', 'sub_tasks?select=*'),
     load('auditor companies', 'auditor_companies?select=*'),
     load('auditor task types', 'auditor_task_types?select=*'),
-    load('users', 'users?select=*'),
+    load('users', 'users?select=' + USER_COLS),
     load('due dates', 'due_dates?select=*&order=due_date.asc,id.asc'),
     load('announcements', 'announcements?select=*&order=created_at.desc'),
     load('parties', 'parties?select=*&order=id.asc'),
@@ -2720,6 +2816,9 @@ async function loadAllFromSupabase() {
     load('company groups', 'company_groups?select=*&order=id.asc'),
     load('leaves', 'leaves?select=*&order=leave_date.desc,id.desc')
   ]);
+  // An ended sign in gives empty lists, not errors. Never show those as "no data".
+  const me = await sbApi('POST', 'rpc/tracker_me', { body: {} }).catch(() => undefined);
+  if (me === null) { sessionEnded(); throw new Error('Please sign in again.'); }
   if (!failed.includes('users') && users.length) _usersLoadedFromDb = true;
   if (failed.length) setTimeout(() => showToast('Could not load: ' + failed.join(', ') + '. Check internet and refresh.', 'error'), 400);
 
@@ -2774,7 +2873,7 @@ async function loadAllFromSupabase() {
   _prevGlobal = JSON.parse(JSON.stringify(SB_CACHE.global));
   const rawUsers = safeArr(users);
   SB_CACHE.users = rawUsers.map(u => ({
-    username: u.username, password: u.password, name: u.name,
+    username: u.username, name: u.name,
     auditorName: u.auditor_name, role: u.role,
     disabled: u.disabled, resetRequested: u.reset_requested, firm: u.firm || '',
     leaderConfig: u.leader_config ? (typeof u.leader_config === 'string' ? JSON.parse(u.leader_config) : u.leader_config) : null
@@ -2786,18 +2885,9 @@ async function loadAllFromSupabase() {
     leaderCfg[u.username] = u.leaderConfig;
   });
   if (SB_CACHE.global) SB_CACHE.global.leaderConfig = leaderCfg;
-  // Cache users in localStorage so they survive RLS issues on next load
-  if (failed.includes('users') && oldUsers && oldUsers.length) {
-    SB_CACHE.users = oldUsers;
-  } else if (SB_CACHE.users.length) {
-    try { localStorage.setItem('dtt_users_cache', JSON.stringify(SB_CACHE.users)); } catch(e) {}
-  } else {
-    // Users table blocked by RLS — restore from local cache
-    try {
-      const cached = localStorage.getItem('dtt_users_cache');
-      if (cached) { SB_CACHE.users = JSON.parse(cached); console.warn('Users loaded from local cache — RLS may be blocking users table'); }
-    } catch(e) {}
-  }
+  if (failed.includes('users') && oldUsers && oldUsers.length) SB_CACHE.users = oldUsers;
+  // Use the latest role and name of the signed in person
+  if (currentUser) currentUser = SB_CACHE.users.find(u => u.username === currentUser.username) || currentUser;
 }
 
 // ── getGlobal / saveGlobal ──
@@ -2842,17 +2932,17 @@ async function saveGlobalWithUI(g) {
 }
 
 // ── Delete helper: filter goes directly in URL (reliable) ──
+async function checkSignedIn() {
+  const me = await sbApi('POST', 'rpc/tracker_me', { body: {} });
+  if (!me) { sessionEnded(); throw new Error('Please sign in again.'); }
+}
 async function sbDelete(table, whereClause) {
+  await checkSignedIn();
   const c = getSbConfig();
   const url = c.url.replace(/\/$/, '') + '/rest/v1/' + table + '?' + whereClause;
   const res = await fetch(url, {
     method: 'DELETE',
-    headers: {
-      'apikey': c.key,
-      'Authorization': 'Bearer ' + c.key,
-      'Content-Type': 'application/json',
-      'Prefer': 'return=minimal'
-    }
+    headers: sbHeaders({ 'Prefer': 'return=minimal' })
   });
   if (!res.ok) { const t = await res.text(); throw new Error(`DELETE ${table}: ${t}`); }
 }
@@ -2966,7 +3056,7 @@ async function saveUsers(u) {
 
 function userToRow(u) {
   return {
-    username: u.username, password: u.password, name: u.name,
+    username: u.username, name: u.name,
     auditor_name: u.auditorName, role: u.role || 'auditor',
     disabled: !!u.disabled, reset_requested: !!u.resetRequested, firm: u.firm || '',
     leader_config: u.leaderConfig ? JSON.stringify(u.leaderConfig) : null
@@ -2980,7 +3070,7 @@ async function syncUsersToSupabase(users) {
     const p = _prevUsers.find(x => x.username === u.username);
     const row = userToRow(u);
     if (!p) {
-      await sbApi('POST', 'users', { body: row });
+      throw new Error('User not found. Please refresh.');
     } else {
       const old = userToRow(p), diff = {};
       Object.keys(row).forEach(k => { if ((row[k] ?? null) !== (old[k] ?? null)) diff[k] = row[k]; });
@@ -2989,7 +3079,6 @@ async function syncUsersToSupabase(users) {
     }
     _prevUsers = _prevUsers.filter(x => x.username !== u.username).concat(JSON.parse(JSON.stringify(u)));
   }
-  try { localStorage.setItem('dtt_users_cache', JSON.stringify(_prevUsers)); } catch(e) {}
 }
 
 // ── Config screen logic ──
@@ -3024,44 +3113,46 @@ async function startApp() {
     document.getElementById('sb-config-screen').style.display = 'flex';
     return;
   }
-  showLoading('Connecting to database…', 'Please wait', true);
-  try {
-    await loadAllFromSupabase();
-    const g = SB_CACHE.global;
-    // DATA SAFETY: if the user list did not load, stop and ask to retry.
-    // (The old version created default users here and deleted everyone else.)
-    if (!SB_CACHE.users.length) {
-      hideLoading();
-      showLoadRetry();
-      return;
-    }
-    hideLoading();
-    // ── Auto-restore session on refresh ──
-    const savedUsername = localStorage.getItem('dtt_session');
-    if (savedUsername) {
-      const savedUser = SB_CACHE.users.find(u => u.username === savedUsername && !u.disabled);
-      if (savedUser) {
-        currentUser = savedUser;
-        initApp();
-        return;
-      } else {
-        // User was deleted or disabled — clear stale session
-        localStorage.removeItem('dtt_session');
-      }
-    }
-    document.getElementById('auth-screen').style.display = 'flex';
-  } catch(e) {
-    hideLoading();
-    persistSbConfig(HARDCODED_SB);
-    const isNetworkError = e.message && (e.message.includes('fetch') || e.message.includes('network') || e.message.includes('Failed to fetch') || e.message.includes('No Supabase'));
-    if (isNetworkError) {
-      alert('Failed to connect to Supabase:\n\n' + e.message + '\n\nPlease check your internet connection.');
-      document.getElementById('sb-config-screen').style.display = 'flex';
-    } else {
-      console.error('App init error:', e);
-      try { document.getElementById('auth-screen').style.display = 'flex'; } catch(_) {}
-    }
-  }
+  // Older versions kept passwords on the phone. Remove them.
+  ['dtt_users_cache', 'dtt_session'].forEach(k => localStorage.removeItem(k));
+  if (!getToken()) { hideLoading(); document.getElementById('auth-screen').style.display = 'flex'; return; }
+  showLoading('Opening your tracker…', 'Please wait', true);
+  let me;
+  try { me = await sbApi('POST', 'rpc/tracker_me', { body: {} }); }
+  catch(e) { hideLoading(); showLoadRetry(); return; }
+  if (!me) { hideLoading(); localStorage.removeItem(TOKEN_KEY); document.getElementById('auth-screen').style.display = 'flex'; return; }
+  await enterApp(me);
+}
+
+// Loads the data and opens the app for the signed in person
+async function enterApp(me) {
+  try { await loadAllFromSupabase(); } catch(e) { hideLoading(); if (getToken()) showLoadRetry(); return; }
+  hideLoading();
+  // If the list did not load, stop and ask to retry. Nothing is created or deleted here.
+  if (!SB_CACHE.users.length) { showLoadRetry(); return; }
+  currentUser = SB_CACHE.users.find(u => u.username === me.username);
+  if (!currentUser) { showLoadRetry(); return; }
+  initApp();
+}
+
+// The sign in has ended (signed out elsewhere, password reset, or account switched off)
+function sessionEnded() {
+  if (!getToken()) return;
+  localStorage.removeItem(TOKEN_KEY);
+  clearSignedIn();
+  hideLoading();
+  const m = document.getElementById('login-msg');
+  m.style.color = 'var(--red)'; m.textContent = 'Your sign in has ended. Please sign in again.';
+}
+function clearSignedIn() {
+  remStop();
+  currentUser = null;
+  SB_CACHE.global = null; SB_CACHE.users = []; _prevGlobal = null; _prevUsers = []; _usersLoadedFromDb = false;
+  _tktCache = []; _tktLoaded = false; qe = null; _prRows = []; _psData = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('qe-overlay').classList.remove('open');
+  document.body.classList.remove('is-admin', 'is-hr');
+  document.getElementById('auth-screen').style.display = 'flex';
 }
 
 function showLoadRetry() {
@@ -3288,20 +3379,30 @@ function switchAuthTab(tab) {
   ['login-msg','reg-msg','forgot-msg'].forEach(id=>{ const el=document.getElementById(id); if(el){el.textContent='';el.style.color='';} });
 }
 
-function doLogin() {
+async function doLogin() {
   const u = document.getElementById('login-user').value.trim();
   const p = document.getElementById('login-pass').value;
   const msg = document.getElementById('login-msg');
-  const users = getUsers();
-  const user = users.find(x=>x.username===u && x.password===p);
-  if (!user) { msg.textContent='Invalid username or password.'; return; }
-  if (user.disabled) { msg.style.color='var(--red)'; msg.textContent='Your account has been disabled. Please contact the administrator.'; return; }
-  currentUser = user;
-  localStorage.setItem('dtt_session', user.username);
-  msg.textContent='';
-  document.getElementById('login-user').value='';
-  document.getElementById('login-pass').value='';
-  initApp();
+  msg.style.color = 'var(--red)';
+  if (!u || !p) { msg.textContent = 'Enter your username and password.'; return; }
+  msg.textContent = '';
+  showLoading('Signing in…', '');
+  let r;
+  try { localStorage.removeItem(TOKEN_KEY); r = await sbApi('POST', 'rpc/tracker_login', { body: { p_username: u, p_password: p } }); }
+  catch(e) {
+    hideLoading();
+    msg.textContent = /PGRST202/.test(e.message) ? 'The tracker is being updated. Please try again after some time.' : 'Could not connect. Check your internet and try again.';
+    return;
+  }
+  if (!r || !r.token) {
+    hideLoading();
+    msg.textContent = { locked: 'Too many wrong tries. Please wait 15 minutes.', disabled: 'Your account is not active. Please contact your admin.' }[r && r.error] || 'Wrong username or password.';
+    return;
+  }
+  localStorage.setItem(TOKEN_KEY, r.token);
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  await enterApp(r.user);
 }
 
 async function doRegister() {
@@ -3310,14 +3411,17 @@ async function doRegister() {
   const password = document.getElementById('reg-pass').value;
   const msg = document.getElementById('reg-msg');
   if (!name||!username||!password) { msg.textContent='All fields required.'; return; }
-  if (password.length < 4) { msg.textContent='Password must be at least 4 characters.'; return; }
-  const users = getUsers();
-  if (users.find(u=>u.username===username)) { msg.textContent='Username already taken.'; return; }
-  users.push({username, password, name, auditorName:name, role:'auditor', disabled:false, resetRequested:false});
-  if (!await saveUsers(users)) { msg.style.color='var(--red)'; msg.textContent='Account not created. The username may be taken, or the internet is slow. Please try again.'; return; }
+  msg.style.color='var(--red)';
+  if (password.length < 6) { msg.textContent='Password must be at least 6 characters.'; return; }
+  let r;
+  try { r = await sbApi('POST', 'rpc/tracker_register', { body: { p_name: name, p_username: username, p_password: password } }); }
+  catch(e) { msg.textContent='Account not created. Check your internet and try again.'; return; }
+  if (r !== 'ok') {
+    msg.textContent = { taken: 'This username is already taken.', name_taken: 'This name is already in the tracker. Ask your admin for your username.', bad_username: 'Username: use 3 to 30 small letters or numbers, without spaces.', bad_name: 'Enter your full name.' }[r] || 'Account not created. Please contact your admin.';
+    return;
+  }
   msg.style.color='var(--green)';
-  msg.textContent='Account created! An admin will assign your company access.';
-  setTimeout(()=>{ msg.textContent=''; msg.style.color=''; switchAuthTab('login'); document.getElementById('login-user').value=username; }, 2000);
+  msg.textContent='Account created. You can sign in after your admin switches it on.';
 }
 
 // ── Forgot password: user submits a reset request ────────
@@ -3325,14 +3429,10 @@ async function doForgotPassword() {
   const username = document.getElementById('forgot-user').value.trim().toLowerCase();
   const msg = document.getElementById('forgot-msg');
   if (!username) { msg.style.color='var(--red)'; msg.textContent='Please enter your username.'; return; }
-  const users = getUsers();
-  const idx = users.findIndex(u=>u.username===username);
-  if (idx === -1) { msg.style.color='var(--red)'; msg.textContent='Username not found. Please check and try again.'; return; }
-  if (users[idx].role==='admin') { msg.style.color='var(--red)'; msg.textContent='Contact your system administrator directly.'; return; }
-  users[idx].resetRequested = true;
-  if (!await saveUsers(users)) { msg.style.color='var(--red)'; msg.textContent='Request not sent. Please try again.'; return; }
+  try { await sbApi('POST', 'rpc/tracker_forgot', { body: { p_username: username } }); }
+  catch(e) { msg.style.color='var(--red)'; msg.textContent='Request not sent. Check your internet and try again.'; return; }
   msg.style.color='var(--green)';
-  msg.textContent='Request sent! The admin will reset your password and let you know.';
+  msg.textContent='If this username exists, your admin will see the request and set a new password.';
   document.getElementById('forgot-user').value='';
 }
 
@@ -3353,14 +3453,13 @@ function closeResetModal() {
 async function confirmResetPassword() {
   const newPw = document.getElementById('reset-pw-input').value.trim();
   const msg = document.getElementById('reset-pw-msg');
-  if (!newPw || newPw.length < 4) { msg.style.color='var(--red)'; msg.textContent='Password must be at least 4 characters.'; return; }
-  const users = getUsers();
-  const idx = users.findIndex(u=>u.username===resetTargetUsername);
-  if (idx===-1) { msg.style.color='var(--red)'; msg.textContent='User not found.'; return; }
-  users[idx].password = newPw;
-  users[idx].resetRequested = false;
+  if (!newPw || newPw.length < 6) { msg.style.color='var(--red)'; msg.textContent='Password must be at least 6 characters.'; return; }
   const who = resetTargetUsername;
-  if (!await saveUsers(users)) { msg.style.color='var(--red)'; msg.textContent='Not saved. Please try again.'; return; }
+  let r;
+  try { r = await sbApi('POST', 'rpc/tracker_set_password', { body: { p_username: who, p_password: newPw } }); }
+  catch(e) { msg.style.color='var(--red)'; msg.textContent='Not saved: ' + e.message; return; }
+  if (r !== 'ok') { msg.style.color='var(--red)'; msg.textContent='Not saved. Please refresh and try again.'; return; }
+  [SB_CACHE.users, _prevUsers].forEach(l => { const u = l.find(x => x.username === who); if (u) u.resetRequested = false; });
   closeResetModal();
   renderUserList();
   showToast('Password reset for ' + who, 'success');
@@ -3387,7 +3486,6 @@ async function deleteUser(username) {
     if (res === 'not_found') throw new Error('User not found. Please refresh.');
     SB_CACHE.users = getUsers().filter(u=>u.username!==username);
     _prevUsers = _prevUsers.filter(u=>u.username!==username);
-    try { localStorage.setItem('dtt_users_cache', JSON.stringify(_prevUsers)); } catch(e) {}
     renderUserList();
     populateFilterDropdowns();
     showToast('User '+username+' deleted', 'success');
@@ -3397,23 +3495,11 @@ async function deleteUser(username) {
 
 function doLogout() {
   remForget();
-  currentUser = null;
-  localStorage.removeItem('dtt_session');
+  sbApi('POST', 'rpc/tracker_logout', { body: {} }).catch(() => {});
+  localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem('dtt_last_page'); // will default to Task Form on next login
-  document.getElementById('app').style.display='none';
-  document.body.classList.remove('is-admin');
-  // Since saveGlobal now awaits Supabase before returning, data is
-  // already committed — just reload fresh data and show login screen
-  showLoading('Loading…', 'Please wait');
-  loadAllFromSupabase()
-    .then(() => {
-      hideLoading();
-      document.getElementById('auth-screen').style.display='flex';
-    })
-    .catch(() => {
-      hideLoading();
-      document.getElementById('auth-screen').style.display='flex';
-    });
+  clearSignedIn();
+  document.getElementById('login-msg').textContent = '';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -3423,6 +3509,7 @@ function initApp() {
   document.getElementById('auth-screen').style.display='none';
   document.getElementById('app').style.display='block';
   document.body.classList.toggle('is-admin', currentUser.role==='admin');
+  document.body.classList.toggle('is-hr', currentUser.role==='hr');
   document.getElementById('sidebar-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
   document.getElementById('sidebar-username').textContent = currentUser.name;
   // Show position from auditor_details if available, else role
@@ -3437,7 +3524,7 @@ function initApp() {
       return an===audName || ow===audName || ow===uname || an===uname;
     });
     var label = (rec && rec.position) ? rec.position
-              : (currentUser.role==='admin' ? 'Administrator' : (currentUser.role==='leader' ? 'Team Leader' : 'Auditor'));
+              : (currentUser.role==='admin' ? 'Administrator' : (currentUser.role==='leader' ? 'Team Leader' : currentUser.role==='hr' ? 'HR' : 'Auditor'));
     document.getElementById('sidebar-role').textContent = label;
   })();
   // Show/hide admin-only nav items
@@ -3509,8 +3596,6 @@ function initApp() {
   // Start announcement scheduler — check for active announcements every minute
   // Small delay so data is fully ready before first check
   setTimeout(() => startAnnouncementScheduler(), 1500);
-  // Auto-share Daily Report at 7:00 PM every day
-  setTimeout(() => startAutoShareScheduler(), 2000);
   // Show Drive sign-in modal after a short delay
   setTimeout(() => {
     // Render the "Sign in with Google" button inside modal
@@ -3597,7 +3682,7 @@ function initFormAuditorDropdown() {
   const s = document.getElementById('f-auditor');
   if (currentUser.role === 'admin') {
     const auditors = getUsers()
-      .filter(u => u.role !== 'admin' && !u.disabled && u.auditorName)
+      .filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName)
       .map(u => u.auditorName);
     s.innerHTML = '<option value="">Select Auditor…</option>' + auditors.map(a=>`<option>${a}</option>`).join('');
     s.disabled = false;
@@ -3803,7 +3888,7 @@ document.addEventListener('click', e => {
 // ═══════════════════════════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════════════════════════
-const pageTitles={reminders:'Reminders & Holidays',dataSafety:'Backup & Recycle Bin',companyGroups:'Company Groups',attendance:'Attendance',ownerReport:'Task Status Report',tickets:'Ticket System',dashboard:'Dashboard',form:'Task Form',database:'Database',daily:'Daily Report',calendar:'Calendar',master:'Master Data',dueDateForm:'Due Date Form',dueDateReport:'Due Date Report',weeklyReport:'Weekly Planning Report',leaveForm:'Leave Management',visualReports:'MIS Report',announcements:'Announcements',parties:'Parties',auditorDetails:'Auditor Details',accessMgmt:'Access Management',assets:'Asset Management'};
+const pageTitles={pendingReport:'Pending Entries',reminders:'Reminders & Holidays',dataSafety:'Backup & Recycle Bin',companyGroups:'Company Groups',attendance:'Attendance',ownerReport:'Task Status Report',tickets:'Ticket System',dashboard:'Dashboard',form:'Task Form',database:'Database',daily:'Daily Report',calendar:'Calendar',master:'Master Data',dueDateForm:'Due Date Form',dueDateReport:'Due Date Report',weeklyReport:'Weekly Planning Report',leaveForm:'Leave Management',visualReports:'MIS Report',announcements:'Announcements',parties:'Parties',auditorDetails:'Auditor Details',accessMgmt:'Access Management',assets:'Asset Management'};
 
 // Report pages that are subject to leader-level access control
 const REPORT_PAGES = ['ownerReport','dueDateReport','weeklyReport','daily','visualReports','calendar','database','attendance','leaveForm'];
@@ -3815,6 +3900,8 @@ function showPage(id) {
     showToast('Admin access required.', 'error');
     id = 'dashboard';
   }
+  if (currentUser && id === 'pendingReport' && !canReport()) id = 'dashboard';
+  if (currentUser && currentUser.role === 'hr' && !['pendingReport', 'leaveForm'].includes(id)) id = 'pendingReport';
   // Remember this page so refresh restores it
   localStorage.setItem('dtt_last_page', id);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -3824,7 +3911,7 @@ function showPage(id) {
   document.querySelectorAll('.nav-item').forEach(n=>{
     const txt = n.textContent.trim().toLowerCase();
     if((id==='dashboard'&&txt.includes('dashboard'))||(id==='form'&&txt.includes('new'))||(id==='database'&&txt.includes('database'))||
-       (id==='summary'&&txt.includes('summary'))||(id==='daily'&&txt.includes('daily'))||(id==='calendar'&&txt.includes('calendar'))||(id==='master'&&txt.includes('master'))||(id==='dueDateForm'&&txt.includes('due date f'))||(id==='dueDateReport'&&txt.includes('due date r'))||(id==='weeklyReport'&&txt.includes('weekly'))||(id==='leaveForm'&&txt.includes('leave'))||(id==='accessMgmt'&&txt.includes('access'))||(id==='dataSafety'&&txt.includes('recycle'))||(id==='reminders'&&txt.includes('reminder'))||(id==='visualReports'&&txt.includes('visual'))||(id==='announcements'&&txt.includes('announce'))||(id==='parties'&&txt.includes('parties'))||(id==='auditorDetails'&&txt.includes('auditors'))||(id==='assets'&&txt.includes('asset')))
+       (id==='summary'&&txt.includes('summary'))||(id==='daily'&&txt.includes('daily'))||(id==='calendar'&&txt.includes('calendar'))||(id==='master'&&txt.includes('master'))||(id==='dueDateForm'&&txt.includes('due date f'))||(id==='dueDateReport'&&txt.includes('due date r'))||(id==='weeklyReport'&&txt.includes('weekly'))||(id==='leaveForm'&&txt.includes('leave'))||(id==='accessMgmt'&&txt.includes('access'))||(id==='dataSafety'&&txt.includes('recycle'))||(id==='reminders'&&txt.includes('reminder'))||(id==='pendingReport'&&txt.includes('pending ent'))||(id==='form'&&txt==='task form')||(id==='tickets'&&txt.includes('ticket'))||(id==='ownerReport'&&txt.includes('task status'))||(id==='visualReports'&&txt.includes('mis report'))||(id==='companyGroups'&&txt.includes('company groups'))||(id==='visualReports'&&txt.includes('visual'))||(id==='announcements'&&txt.includes('announce'))||(id==='parties'&&txt.includes('parties'))||(id==='auditorDetails'&&txt.includes('auditors'))||(id==='assets'&&txt.includes('asset')))
       n.classList.add('active');
   });
   document.getElementById('page-title').textContent = pageTitles[id];
@@ -3882,6 +3969,7 @@ function showPage(id) {
   if(id==='accessMgmt') initAccessMgmt();
   if(id==='dataSafety') loadRecycleBin();
   if(id==='reminders') loadReminderPage();
+  if(id==='pendingReport') initPendingPage();
   if(id==='master') {
     // Default tab: Company→Task→Sub Task for all
     const defaultTab = 'subtasks';
@@ -4223,7 +4311,7 @@ async function saveEntry() {
 // ── Returns auditor names visible to the current user for a given report page ──
 function getVisibleAuditorNames(pageId) {
   const allNonAdmin = getUsers()
-    .filter(u => u.role !== 'admin' && !u.disabled && u.auditorName)
+    .filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName)
     .map(u => u.auditorName);
 
   if (!currentUser) return [];
@@ -4327,7 +4415,7 @@ function renderDashboard() {
   const todayE = entries.filter(e => e.date === today);
 
   // Total Employees — non-admin, non-disabled users with an auditorName
-  const totalEmployees = getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).length;
+  const totalEmployees = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).length;
 
   // My Open Tickets — tickets assigned to me that are not Closed
   const me = myAuditorName ? myAuditorName() : (currentUser.auditorName || currentUser.name || '');
@@ -4421,7 +4509,7 @@ function getDatabaseExportData() {
   var status  = (document.getElementById('db-status')   ||{}).value||'';
 
   if (fFirm) {
-    var fset = new Set(getUsers().filter(function(u){ return u.role!=='admin'&&u.firm===fFirm&&u.auditorName; }).map(function(u){ return u.auditorName; }));
+    var fset = new Set(getUsers().filter(function(u){ return !['admin','hr'].includes(u.role)&&u.firm===fFirm&&u.auditorName; }).map(function(u){ return u.auditorName; }));
     entries = entries.filter(function(e){ return fset.has(e.auditor); });
   }
   if (month)   entries = entries.filter(function(e){ return e.month    === month;   });
@@ -4559,7 +4647,7 @@ function renderDatabase() {
   const dateFrom = document.getElementById('db-date-from')?.value || '';
   const dateTo   = document.getElementById('db-date-to')?.value || '';
   if(fFirm) {
-    const firmAudSet = new Set(getUsers().filter(u=>u.role!=='admin'&&u.firm===fFirm&&u.auditorName).map(u=>u.auditorName));
+    const firmAudSet = new Set(getUsers().filter(u=>!['admin','hr'].includes(u.role)&&u.firm===fFirm&&u.auditorName).map(u=>u.auditorName));
     entries = entries.filter(e => firmAudSet.has(e.auditor));
   }
   if(month)    entries=entries.filter(e=>e.month===month);
@@ -4649,7 +4737,7 @@ function openEditModal(entryId) {
   // Populate auditor
   const audSel = document.getElementById('em-auditor');
   if (currentUser.role === 'admin') {
-    const auditors = getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName);
+    const auditors = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName);
     audSel.innerHTML = auditors.map(a => `<option>${a}</option>`).join('');
   } else {
     audSel.innerHTML = `<option>${currentUser.auditorName}</option>`;
@@ -4772,163 +4860,13 @@ async function deleteEntry(entryId) {
 // ═══════════════════════════════════════════════════════
 // WHATSAPP DAILY REPORT SHARE — Firm-wise Screenshot → Drive → WhatsApp
 // ═══════════════════════════════════════════════════════
-async function shareReportWhatsApp() {
-  const btn = document.getElementById('whatsapp-share-btn');
-  const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.57a.5.5 0 00.611.611l5.708-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.187-1.449l-.371-.22-3.387.875.893-3.267-.241-.388A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>';
-
-  function setBtnState(text) { if (btn) { btn.disabled = true; btn.innerHTML = text; } }
-  function resetBtn()        { if (btn) { btn.disabled = false; btn.innerHTML = WA_ICON + ' Share Report'; } }
-
-  // ── Capture screenshot of the Daily page with a specific firm filter ──
-  async function captureForFirm(firmName) {
-    const firmSel = document.getElementById('daily-firm');
-    if (firmSel) { firmSel.value = firmName; renderDaily(); }
-    await new Promise(r => setTimeout(r, 700));   // wait for re-render
-    const target = document.getElementById('page-daily');
-    const canvas = await html2canvas(target, {
-      scale: 1.5, useCORS: true, backgroundColor: '#f4f6fb', logging: false
-    });
-    return canvas.toDataURL('image/png');
-  }
-
-  // ── Upload a base64 PNG to Google Drive via GAS ──
-  async function uploadToDrive(dataUrl, fileName) {
-    const gasUrl = getGasUrl();
-    const resp = await fetch(gasUrl, {
-      method:  'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body:    JSON.stringify({
-        fileData: dataUrl,
-        fileName: fileName,
-        folderId: '1OIMoSYhBwe2eN0zSWSTPTD_t7YFk48YJ'
-      })
-    });
-    const data = await resp.json();
-    if (!data.fileUrl) throw new Error(data.error || 'Drive upload failed for ' + fileName);
-    return data.fileUrl;
-  }
-
-  // ── Send WhatsApp directly via Twilio API from browser ──
-  async function sendWA(message, driveUrl) {
-    const ACCOUNT_SID = 'ACaf37deed60302e62d46dc495923b7fc8';
-    const AUTH_TOKEN  = 'cebe754ebe44de15a17ba7663fa46aba';
-    const url = 'https://api.twilio.com/2010-04-01/Accounts/' + ACCOUNT_SID + '/Messages.json';
-    // Convert Drive view URL → direct image URL for Twilio
-    let mediaUrl = null;
-    if (driveUrl) {
-      const idMatch = driveUrl.match(/\/d\/([^/]+)\//);
-      if (idMatch) mediaUrl = 'https://drive.google.com/uc?export=view&id=' + idMatch[1];
-    }
-    const params = new URLSearchParams();
-    params.append('From', 'whatsapp:+14155238886');
-    params.append('To',   'whatsapp:+918347797931');
-    params.append('Body', message);
-    if (mediaUrl) params.append('MediaUrl', mediaUrl);
-    try {
-      const resp = await fetch(url, {
-        method:  'POST',
-        headers: {
-          'Authorization': 'Basic ' + btoa(ACCOUNT_SID + ':' + AUTH_TOKEN),
-          'Content-Type':  'application/x-www-form-urlencoded'
-        },
-        body: params.toString()
-      });
-      const result = await resp.json();
-      console.log('Twilio result:', result);
-      if (result.sid) {
-        showToast('✅ WhatsApp sent!', 'success');
-      } else {
-        showToast('WhatsApp error: ' + (result.message || JSON.stringify(result)), 'error');
-      }
-      return result;
-    } catch(err) {
-      console.error('sendWA error:', err);
-      showToast('WhatsApp failed: ' + err.message, 'error');
-      return {};
-    }
-  }
-
-  // ── Per-firm updated/not-updated stats ──
-  function firmStats(firmName, date) {
-    const firmUsers = (getUsers() || []).filter(u => u.firm === firmName && u.role !== 'admin' && !u.disabled && u.auditorName);
-    const allNames  = firmUsers.map(u => u.auditorName);
-    const updSet    = new Set((getVisibleEntries() || []).filter(e => e.date === date).map(e => e.auditor));
-    return {
-      updated:    allNames.filter(n =>  updSet.has(n)),
-      notUpdated: allNames.filter(n => !updSet.has(n))
-    };
-  }
-
-  try {
-    const gasUrl = getGasUrl();
-    if (!gasUrl) { showToast('GAS URL not configured', 'error'); return; }
-    if (typeof html2canvas === 'undefined') { showToast('html2canvas not loaded — refresh page', 'error'); return; }
-
-    const dateEl  = document.getElementById('daily-date-filter');
-    const date    = (dateEl && dateEl.value) ? dateEl.value : _today();
-    var dateLabel = date;
-    try { dateLabel = new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); } catch(_) {}
-
-    // Remember original firm selection to restore after screenshots
-    const firmSel  = document.getElementById('daily-firm');
-    const origFirm = firmSel ? firmSel.value : '';
-
-    // ── STEP 1: Screenshot SNS ──
-    setBtnState('📸 Capturing SNS report…');
-    const snsDataUrl = await captureForFirm('SNS');
-
-    // ── STEP 2: Screenshot MKM ──
-    setBtnState('📸 Capturing MKM report…');
-    const mkmDataUrl = await captureForFirm('MKM');
-
-    // Restore original filter
-    if (firmSel) { firmSel.value = origFirm; renderDaily(); }
-
-    // ── STEP 3: Upload SNS to Drive ──
-    setBtnState('☁️ Uploading SNS screenshot to Drive…');
-    let snsUrl = null, mkmUrl = null;
-    try { snsUrl = await uploadToDrive(snsDataUrl, 'DailyReport_SNS_' + date + '.png'); }
-    catch(e) { console.warn('SNS Drive upload failed:', e.message); }
-
-    // ── STEP 4: Upload MKM to Drive ──
-    setBtnState('☁️ Uploading MKM screenshot to Drive…');
-    try { mkmUrl = await uploadToDrive(mkmDataUrl, 'DailyReport_MKM_' + date + '.png'); }
-    catch(e) { console.warn('MKM Drive upload failed:', e.message); }
-
-    // ── STEP 5: Build & send WhatsApp message ──
-    setBtnState('📲 Sending WhatsApp message…');
-    const sns = firmStats('SNS', date);
-    const mkm = firmStats('MKM', date);
-
-    // Send SNS message with image
-    const snsMsg = '📊 *Daily Task Report — ' + dateLabel + '*\n\n'
-      + '🏢 *SNS Firm*\n'
-      + '✅ Updated (' + sns.updated.length + '): ' + (sns.updated.length ? sns.updated.join(', ') : 'None') + '\n'
-      + '❌ Pending (' + sns.notUpdated.length + '): ' + (sns.notUpdated.length ? sns.notUpdated.join(', ') : 'All updated ✓');
-    await sendWA(snsMsg, snsUrl);
-
-    // Send MKM message with image
-    const mkmMsg = '🏢 *MKM Firm*\n'
-      + '✅ Updated (' + mkm.updated.length + '): ' + (mkm.updated.length ? mkm.updated.join(', ') : 'None') + '\n'
-      + '❌ Pending (' + mkm.notUpdated.length + '): ' + (mkm.notUpdated.length ? mkm.notUpdated.join(', ') : 'All updated ✓') + '\n\n'
-      + '📱 Task Tracker — SNS & MKM';
-    await sendWA(mkmMsg, mkmUrl);
-    showToast('✅ Screenshots saved to Drive & WhatsApp message sent!', 'success');
-
-  } catch(err) {
-    console.error('Share error:', err);
-    showToast('❌ Share failed: ' + err.message, 'error');
-  } finally {
-    resetBtn();
-  }
-}
 
 // ═══════════════════════════════════════════════════════
 // ATTENDANCE
 // ═══════════════════════════════════════════════════════
 function renderAttendance() {
   var isAdmin  = currentUser && currentUser.role === 'admin';
-  var allUsers = (getUsers() || []).filter(function(u){ return u.role !== 'admin' && !u.disabled && u.auditorName; });
+  var allUsers = (getUsers() || []).filter(function(u){ return !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName; });
   var allEntries = getVisibleEntries('daily') || [];
 
   // Show firm filter for admin
@@ -5137,7 +5075,7 @@ function renderAttendance() {
 // ── Export Attendance as CSV ──
 function exportAttendance() {
   var isAdmin  = currentUser && currentUser.role === 'admin';
-  var allUsers = (getUsers() || []).filter(function(u){ return u.role !== 'admin' && !u.disabled && u.auditorName; });
+  var allUsers = (getUsers() || []).filter(function(u){ return !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName; });
   var allEntries = getVisibleEntries() || [];
 
   var fMonth = (document.getElementById('att-month') ||{}).value || '';
@@ -5820,7 +5758,7 @@ function renderDaily() {
   // Visible auditors for daily report — respects leader access config
   const visibleNames = getVisibleAuditorNames('daily');
   const allAuditors = isAdmin
-    ? getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName && (!firmAuditorSet || firmAuditorSet.has(u.auditorName))).map(u => u.auditorName)
+    ? getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName && (!firmAuditorSet || firmAuditorSet.has(u.auditorName))).map(u => u.auditorName)
     : visibleNames.filter(n => !firmAuditorSet || firmAuditorSet.has(n));
 
   // Entries for selected date — use visible names
@@ -6065,7 +6003,7 @@ function renderCalendar() {
 
   // All active auditors (filtered by firm/person if selected)
   const allAuditors = getUsers()
-    .filter(u => u.role !== 'admin' && !u.disabled && u.auditorName
+    .filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName
       && (!firmAuditorSet || firmAuditorSet.has(u.auditorName))
       && (!person || u.auditorName === person))
     .map(u => u.auditorName);
@@ -6333,7 +6271,7 @@ function populateMasterSelects() {
   const g = getGlobal();
   // Live auditor names from user accounts
   const liveAuditors = getUsers()
-    .filter(u => u.role !== 'admin' && u.auditorName)
+    .filter(u => !['admin','hr'].includes(u.role) && u.auditorName)
     .map(u => u.auditorName);
 
   const populate=(id,arr,firstOpt)=>{ const s=document.getElementById(id); if(!s) return; const cur=s.value; s.innerHTML=(firstOpt||'<option value="">All</option>')+arr.map(v=>`<option>${v}</option>`).join(''); if(cur) for(const o of s.options) if(o.value===cur){o.selected=true;break;} };
@@ -6788,6 +6726,7 @@ function renderUserList() {
         ${firmBtn}
         <button class="btn-user-action" style="background:#e0e7ff;color:#3730a3;border:none" onclick="openEditUsernameModal('${u.username}','${u.name}')">✏️ Username</button>
         <button class="btn-user-action btn-reset-pw" onclick="openResetModal('${u.username}')">Reset PW</button>
+        ${u.role === 'leader' ? '' : `<button class="btn-user-action" style="background:#e0f2fe;color:#075985;border:none" onclick="setHrRole('${u.username}',${u.role !== 'hr'})">${u.role === 'hr' ? 'Remove HR' : 'Make HR'}</button>`}
         <button class="btn-user-action ${u.disabled?'btn-enable':'btn-disable'}"
           onclick="toggleUserDisabled('${u.username}')">${u.disabled?'Enable':'Disable'}</button>
         <button class="btn-user-action btn-del-user" onclick="deleteUser('${u.username}')">Delete</button>
@@ -6796,7 +6735,7 @@ function renderUserList() {
       <td><strong>${u.username}</strong>${resetFlag}</td>
       <td>${u.name}</td>
       <td>${u.auditorName||'—'}</td>
-      <td>${u.role==='admin'?'Admin':'Auditor'}</td>
+      <td>${{admin:'Admin',leader:'Leader',hr:'HR'}[u.role]||'Auditor'}</td>
       <td>${firmPill}</td>
       <td>${statusBadge}</td>
       <td>${actions}</td>
@@ -6852,7 +6791,6 @@ async function saveEditUsername() {
     Object.assign(users[idx], { username: newUsername, name: newName, auditorName: newName });
     _prevUsers = JSON.parse(JSON.stringify(users));
     _editUsernameTarget = newUsername;
-    try { localStorage.setItem('dtt_users_cache', JSON.stringify(_prevUsers)); } catch(e) {}
     if (oldAuditorName && oldAuditorName !== newName) {
       const g = getGlobal();
       const moved = (g.entries.filter(e => e.auditor === oldAuditorName).length)
@@ -6929,7 +6867,7 @@ async function saveFirmAssign() {
 // Helper: get auditor names for a given firm ('' = all)
 function getAuditorsForFirm(firm) {
   return getUsers()
-    .filter(u => u.role !== 'admin' && !u.disabled && u.auditorName && (!firm || u.firm === firm))
+    .filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName && (!firm || u.firm === firm))
     .map(u => u.auditorName);
 }
 
@@ -7306,45 +7244,6 @@ function updateAnnBadge() {
 }
 
 // ── Start announcement scheduler (checks every minute) ──
-// ═══════════════════════════════════════════════════════
-// AUTO SHARE SCHEDULER — fires at 7:00 PM daily
-// ═══════════════════════════════════════════════════════
-function startAutoShareScheduler() {
-  // Only run for admin
-  if (!currentUser || currentUser.role !== 'admin') return;
-
-  var SHARE_HOUR   = 19; // 7 PM
-  var SHARE_MINUTE = 0;  // from 7:00 PM
-  var WINDOW_MINS  = 5;  // fires any time between 7:00 and 7:05 PM
-  var DONE_KEY     = 'dtt_auto_share_done';
-
-  function checkAndShare() {
-    var now     = new Date();
-    var h       = now.getHours();
-    var m       = now.getMinutes();
-    var dateStr = now.toISOString().split('T')[0];
-    var doneKey = DONE_KEY + '_' + dateStr;
-
-    // Fire between 7:00 PM and 7:05 PM, only once per day
-    var inWindow = (h === SHARE_HOUR && m >= SHARE_MINUTE && m < (SHARE_MINUTE + WINDOW_MINS));
-    if (inWindow && !localStorage.getItem(doneKey)) {
-      localStorage.setItem(doneKey, '1');
-      console.log('Auto-share triggered at ' + h + ':' + (m < 10 ? '0'+m : m));
-      showToast('📲 Auto-sharing Daily Report at 7 PM…', 'success');
-      showPage('daily');
-      setTimeout(function() {
-        shareReportWhatsApp();
-      }, 2000);
-    }
-  }
-
-  // Check every 60 seconds
-  setInterval(checkAndShare, 60000);
-  // Also check immediately in case page was opened after 7 PM
-  checkAndShare();
-  console.log('Auto-share scheduler active — fires at 7:00–7:05 PM daily');
-}
-
 function startAnnouncementScheduler() {
   checkAnnouncements(); // check immediately on login
   if (_annCheckTimer) clearInterval(_annCheckTimer);
@@ -7378,7 +7277,7 @@ function initVisualReports() {
   const months   = [...new Set(visE.map(e => e.month))].filter(Boolean).sort();
   const companies= isAdmin ? g.companies.map(c=>c.name) : [...new Set(visE.map(e=>e.company))].filter(Boolean);
   const auditors = isAdmin
-    ? getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName)
+    ? getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName)
     : [currentUser.auditorName];
 
   // Show firm filter only for admin
@@ -7829,7 +7728,7 @@ function renderVisualReports() {
 
   // Build set of auditors to include based on firm filter
   const firmAuditorSet = fFirm
-    ? new Set(getUsers().filter(u => u.role !== 'admin' && u.firm === fFirm && u.auditorName).map(u => u.auditorName))
+    ? new Set(getUsers().filter(u => !['admin','hr'].includes(u.role) && u.firm === fFirm && u.auditorName).map(u => u.auditorName))
     : null;
 
   const fDateFrom = document.getElementById('vr-date-from')?.value || '';
@@ -8234,7 +8133,7 @@ function showEmptyChart(canvasId, msg) {
 function initDueDateForm() {
   const g = getGlobal();
   const users = getUsers();
-  const liveAuditors = users.filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName);
+  const liveAuditors = users.filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName);
 
   // Populate auditor dropdown
   const ddAud = document.getElementById('dd-auditor');
@@ -9123,7 +9022,7 @@ function statusClass(status) {
 // ═══════════════════════════════════════════════════════
 function initCompanyGroupsPage() {
   const g = getGlobal();
-  const auds = getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
+  const auds = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
 
   // Render auditor checkboxes
   const audList = document.getElementById('cg-auditor-list');
@@ -9631,7 +9530,7 @@ function exportExcel(type) {
     const ttype  = document.getElementById('db-tasktype')?.value || '';
     const status = document.getElementById('db-status')?.value   || '';
     if (fFirm) {
-      const firmSet = new Set(getUsers().filter(u=>u.role!=='admin'&&u.firm===fFirm&&u.auditorName).map(u=>u.auditorName));
+      const firmSet = new Set(getUsers().filter(u=>!['admin','hr'].includes(u.role)&&u.firm===fFirm&&u.auditorName).map(u=>u.auditorName));
       entries = entries.filter(e => firmSet.has(e.auditor));
     }
     if (month)   entries = entries.filter(e => e.month    === month);
@@ -9869,7 +9768,7 @@ async function initTickets() {
   await loadTickets();
   hideLoading();
   // Populate assigned filter
-  const users = getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
+  const users = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
   const asel = document.getElementById('tkt-f-assigned');
   if (asel) { asel.innerHTML = '<option value="">All</option>' + users.map(u => `<option>${u}</option>`).join(''); }
   renderTicketList();
@@ -10459,6 +10358,7 @@ function _renderProfileModal(rec) {
   }).join('')
   + '<div style="grid-column:1/-1;margin-top:.7rem;padding-top:.8rem;border-top:1px solid var(--border)">'
   + '<button onclick="showEditProfileForm()" style="background:var(--blue);color:#fff;border:none;border-radius:8px;padding:.5rem 1.2rem;font-size:.85rem;font-weight:600;cursor:pointer">✏️ Update Profile Info</button>'
+  + ' <button onclick="openPasswordModal()" style="background:#fff;color:var(--navy);border:1.5px solid var(--border);border-radius:8px;padding:.5rem 1.2rem;font-size:.85rem;font-weight:600;cursor:pointer">Change Password</button>'
   + (!rec ? '<span style="font-size:.76rem;color:#d97706;margin-left:.8rem">⚠ No Auditor Master record — use Update to create one</span>' : '')
   + '</div>';
 }
@@ -10479,72 +10379,6 @@ function showEditProfileForm() {
   sv('ep-address',       rec ? rec.address       : '');
   document.getElementById('edit-profile-modal').style.display = 'flex';
 }
-
-async function saveEditProfile() {
-  var btn = document.querySelector('#edit-profile-modal .btn-save-profile');
-  if (btn) btn.textContent = 'Saving…';
-
-  function gv(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
-  var updates = {
-    email:         gv('ep-email'),
-    mobile:        gv('ep-mobile'),
-    position:      gv('ep-position'),
-    join_date:     gv('ep-joindate'),
-    qualification: gv('ep-qualification'),
-    report_to:     gv('ep-reportto'),
-    emergency:     gv('ep-emergency'),
-    address:       gv('ep-address')
-  };
-
-  var SB_BASE = 'https://adygelbbpxejvjrnosnf.supabase.co';
-  var SB_KEY  = 'sb_publishable_5dEdYiTinDVlXAtgVgAIEg_Y9eMpeWw';
-  var rec     = _currentProfileRec;
-  var audName = currentUser.auditorName || currentUser.name || '';
-
-  try {
-    var url, method, body;
-    if (rec && rec.id) {
-      url    = SB_BASE + '/rest/v1/auditor_details?id=eq.' + rec.id;
-      method = 'PATCH';
-      body   = updates;
-    } else {
-      url    = SB_BASE + '/rest/v1/auditor_details';
-      method = 'POST';
-      body   = Object.assign({ aud_name: audName, owner: currentUser.username }, updates);
-    }
-
-    var resp = await fetch(url, {
-      method:  method,
-      headers: {
-        'apikey':        SB_KEY,
-        'Authorization': 'Bearer ' + SB_KEY,
-        'Content-Type':  'application/json',
-        'Prefer':        'return=minimal'
-      },
-      body: JSON.stringify(body)
-    });
-
-    console.log('saveEditProfile status:', resp.status, method, url);
-
-    if (resp.ok || resp.status === 204 || resp.status === 201) {
-      showToast('Profile updated ✓', 'success');
-      document.getElementById('edit-profile-modal').style.display = 'none';
-      // Reload cache and refresh modal
-      await loadAllFromSupabase();
-      showMyProfile();
-    } else {
-      var txt = await resp.text();
-      console.error('Profile save error:', txt);
-      showToast('Save failed — check console', 'error');
-    }
-  } catch(err) {
-    console.error('saveEditProfile:', err);
-    showToast('Error: ' + err.message, 'error');
-  } finally {
-    if (btn) btn.textContent = '💾 Save Changes';
-  }
-}
-
 
 function uploadProfilePic(input) {
   const file = input.files[0];
@@ -10582,34 +10416,16 @@ function uploadProfilePic(input) {
     try { localStorage.setItem('profile_pic_' + currentUser.username, dataUrl); } catch(e) {}
 
     // 3. Save base64 directly to Supabase auditor_details.profile_pic
-    const SB_BASE = 'https://adygelbbpxejvjrnosnf.supabase.co';
-    const SB_KEY  = 'sb_publishable_5dEdYiTinDVlXAtgVgAIEg_Y9eMpeWw';
     const recId   = _currentProfileRec && _currentProfileRec.id;
 
     if (recId) {
       try {
-        const resp = await fetch(SB_BASE + '/rest/v1/auditor_details?id=eq.' + recId, {
-          method: 'PATCH',
-          headers: {
-            'apikey':        SB_KEY,
-            'Authorization': 'Bearer ' + SB_KEY,
-            'Content-Type':  'application/json',
-            'Prefer':        'return=minimal'
-          },
-          body: JSON.stringify({ profile_pic: dataUrl })
-        });
-        if (resp.ok || resp.status === 204) {
-          // Update cached record
-          if (_currentProfileRec) _currentProfileRec.profile_pic = dataUrl;
-          showToast('Profile photo saved ✓', 'success');
-        } else {
-          const err = await resp.text();
-          console.error('Supabase pic save failed:', err);
-          showToast('Photo saved locally (Supabase error)', 'success');
-        }
+        await sbUpdate('auditor_details', 'id=eq.' + recId, { profile_pic: dataUrl });
+        if (_currentProfileRec) _currentProfileRec.profile_pic = dataUrl;
+        showToast('Profile photo saved ✓', 'success');
       } catch(err) {
-        console.warn('Supabase pic save error:', err.message);
-        showToast('Photo saved locally ✓', 'success');
+        console.warn('Photo save error:', err.message);
+        showToast('Photo saved on this device only', 'success');
       }
     } else {
       showToast('Photo saved locally ✓ (open profile to save permanently)', 'success');
@@ -10816,7 +10632,7 @@ function renderWeeklyReport() {
   var filterStatus  = (document.getElementById('wr-status')||{}).value||'';
 
   var firmAuditorSet = filterFirm
-    ? new Set(getUsers().filter(function(u){ return u.firm===filterFirm&&u.auditorName&&u.role!=='admin'; }).map(function(u){ return u.auditorName; }))
+    ? new Set(getUsers().filter(function(u){ return u.firm===filterFirm&&u.auditorName&&!['admin','hr'].includes(u.role); }).map(function(u){ return u.auditorName; }))
     : null;
 
   // Build rows: due dates whose dueDate falls within this week
@@ -10990,7 +10806,7 @@ function exportWeeklyReport() {
   var filterFirm    = (document.getElementById('wr-firm')||{}).value||'';
 
   var firmAuditorSet = filterFirm
-    ? new Set(getUsers().filter(function(u){ return u.firm===filterFirm&&u.auditorName&&u.role!=='admin'; }).map(function(u){ return u.auditorName; }))
+    ? new Set(getUsers().filter(function(u){ return u.firm===filterFirm&&u.auditorName&&!['admin','hr'].includes(u.role); }).map(function(u){ return u.auditorName; }))
     : null;
 
   var dueDates = getVisibleDueDates('weeklyReport').filter(function(d){
@@ -11044,7 +10860,7 @@ function toggleNavGroup(name) {
 
 // Auto-expand the group containing the active page
 function _navAutoExpand(pageId) {
-  var reportPages = ['ownerReport','dueDateReport','weeklyReport','attendance','daily','visualReports','calendar'];
+  var reportPages = ['pendingReport','ownerReport','dueDateReport','weeklyReport','attendance','daily','visualReports','calendar'];
   var detailPages = ['parties','auditorDetails'];
   var settingPages = ['announcements','companyGroups','master','dataSafety','reminders'];
   var grp = reportPages.indexOf(pageId)>=0 ? 'reports' : (detailPages.indexOf(pageId)>=0 ? 'details' : (settingPages.indexOf(pageId)>=0 ? 'settings' : null));
@@ -11109,7 +10925,7 @@ function initLeaveForm() {
 
   // Admin: populate user filter
   if (currentUser && currentUser.role === 'admin') {
-    var users = getUsers().filter(function(u){ return u.role !== 'admin' && u.auditorName; });
+    var users = getUsers().filter(function(u){ return !['admin','hr'].includes(u.role) && u.auditorName; });
     var sel = document.getElementById('leave-rpt-user');
     if (sel) sel.innerHTML = '<option value="">All Users</option>' + users.map(function(u){ return '<option value="'+u.auditorName+'">'+u.auditorName+'</option>'; }).join('');
   }
@@ -11685,7 +11501,7 @@ const AM_REPORT_OPTIONS = [
 
 function initAccessMgmt() {
   // Populate leader dropdown: all non-admin users
-  const users = getUsers().filter(u => !u.disabled && u.role !== 'admin');
+  const users = getUsers().filter(u => !u.disabled && !['admin','hr'].includes(u.role));
   const sel = document.getElementById('am-leader');
   if (!sel) return;
   sel.innerHTML = '<option value="">— Select a User —</option>' +
@@ -11719,7 +11535,7 @@ function amLoadLeader() {
   if (db) db.style.display = user?.role === 'leader' ? '' : 'none';
 
   // Build members checkboxes — all users except admin and the leader themselves
-  const otherUsers = users.filter(u => u.role !== 'admin' && u.username !== uname && !u.disabled);
+  const otherUsers = users.filter(u => !['admin','hr'].includes(u.role) && u.username !== uname && !u.disabled);
   const membersEl = document.getElementById('am-members-list');
   if (membersEl) membersEl.innerHTML = otherUsers.length
     ? otherUsers.map(u => `
@@ -12131,8 +11947,8 @@ async function backupReadTable(table) {
                   users:'username.asc', sub_tasks:'company.asc,task_type.asc,name.asc' }[table] || 'id.asc';
   let rows = [], total = null;
   while (true) {
-    const res = await fetch(c.url + '/rest/v1/' + table + '?select=*&order=' + order, {
-      headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, Range: rows.length + '-' + (rows.length + 999), 'Range-Unit': 'items', Prefer: 'count=exact' }
+    const res = await fetch(c.url + '/rest/v1/' + table + '?select=' + (table === 'users' ? USER_COLS : '*') + '&order=' + order, {
+      headers: sbHeaders({ Range: rows.length + '-' + (rows.length + 999), 'Range-Unit': 'items', Prefer: 'count=exact' })
     });
     if (!res.ok && res.status !== 416) throw new Error(table + ' could not be read (' + res.status + ')');
     const page = res.status === 416 ? [] : await res.json();
@@ -12355,7 +12171,7 @@ function qeRecent(list, key) {
 }
 
 function openQuickEntry(date) {
-  if (!currentUser) return;
+  if (!currentUser || currentUser.role === 'hr') return;
   closeSidebar(); closeReportSheet();
   const keepWho = qe && qe.auditor;
   qe = { step: 0, saved: 0, busy: false, auditor: currentUser.role === 'admin' ? (keepWho || '') : currentUser.auditorName,
@@ -12430,7 +12246,7 @@ let _qeShown = [];
 function qeListStep(name, body) {
   const key = { who: 'auditor', company: 'company', type: 'type' }[name];
   let all = [], recent = [];
-  if (name === 'who') all = getUsers().filter(u => u.role !== 'admin' && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
+  if (name === 'who') all = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
   if (name === 'company') { all = getMyCompanies(); recent = qeRecent(qeMine(), 'company').filter(x => all.includes(x)); }
   if (name === 'type') {
     const own = [...new Set(getMySubTasks().filter(s => s.company === qe.company).map(s => s.taskType))].sort();
@@ -12642,7 +12458,7 @@ function openReportSheet() {
   const box = document.getElementById('m-sheet-list');
   box.innerHTML = '';
   document.querySelectorAll('#nav-group-reports .nav-item').forEach(b => {
-    if (b.style.display === 'none') return;
+    if (b.style.display === 'none' || (b.classList.contains('hr-only') && !canReport()) || (currentUser.role === 'hr' && !b.classList.contains('hr-ok'))) return;
     const c = b.cloneNode(true);
     c.addEventListener('click', closeReportSheet);
     box.appendChild(c);
@@ -12651,7 +12467,7 @@ function openReportSheet() {
 }
 function closeReportSheet() { const s = document.getElementById('m-sheet'); if (s) s.classList.remove('open'); }
 function updatePhoneNav(id) {
-  const on = id === 'dashboard' ? 'home' : id === 'tickets' ? 'tickets' : REPORT_PAGES.includes(id) && id !== 'leaveForm' && id !== 'database' ? 'reports' : '';
+  const on = id === 'dashboard' ? 'home' : id === 'tickets' ? 'tickets' : id === 'pendingReport' ? 'reports' : REPORT_PAGES.includes(id) && id !== 'leaveForm' && id !== 'database' ? 'reports' : '';
   document.querySelectorAll('.m-nav button').forEach(b => b.classList.toggle('on', b.dataset.n === on));
 }
 
@@ -12694,7 +12510,7 @@ new MutationObserver(list => {
 // Filters → one button
 function setupPhoneFilters() {
   document.querySelectorAll('#app .filter-bar, #app .vr-filter-bar').forEach(bar => {
-    if (bar.querySelectorAll('.filter-group').length < 3 || (bar.previousElementSibling && bar.previousElementSibling.classList.contains('m-filter-btn'))) return;
+    if (bar.closest('#page-pendingReport') || bar.querySelectorAll('.filter-group').length < 3 || (bar.previousElementSibling && bar.previousElementSibling.classList.contains('m-filter-btn'))) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'm-filter-btn';
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/></svg><span>Filters</span>';
@@ -12804,7 +12620,7 @@ function remFree() {
 }
 async function remCheck() {
   if (_remBusy || !remFree()) return;
-  if (currentUser.role === 'admin' || !currentUser.auditorName) { remAsk(); return; }
+  if (canReport() || !currentUser.auditorName) { remAsk(); return; }
   _remBusy = true;
   const user = currentUser.username;
   try {
@@ -12873,7 +12689,7 @@ async function remSync() {
 }
 function remAsk() {
   if (!_remInfo || !_remInfo.public_key || remEl().classList.contains('open') || sessionStorage.getItem('dtt_rem_asked')) return;
-  const admin = currentUser.role === 'admin';
+  const admin = canReport();
   const when = admin ? 'Get the list of pending names at 7:00 PM.' : 'Get a reminder at 6:00 PM, only when your entry is pending.';
   if (!remCanPush()) {
     if (isInstalled() || !isIphone()) return;
@@ -12908,7 +12724,7 @@ function remStatus() {
   else if (!remCanPush()) { t = 'Install the app first'; s = isIphone() ? 'iPhone sends reminders only after the app is added to your Home Screen.' : 'Open this page in Chrome and install the app.'; if (!isInstalled()) a = '<button class="qe-btn gold" onclick="remHide();installApp()">Show me how</button>'; }
   else if (Notification.permission === 'denied') { t = 'Notifications are blocked'; s = 'Open your phone Settings, find Task Tracker (or Chrome) under Apps, and allow notifications.'; }
   else if (Notification.permission === 'default') { t = 'Reminders are off'; s = 'Turn them on to get a reminder when an entry is pending.'; a = '<button class="qe-btn gold" onclick="remAllow()">Turn on</button>'; }
-  else { t = 'Reminders are on'; s = currentUser.role === 'admin' ? 'You will get the pending names at 7:00 PM.' : 'You will get a reminder at 6:00 and 6:30 PM, only when your entry is pending.'; a = '<button class="qe-btn gold" id="rem-test" onclick="remTest()">Send a test</button>'; }
+  else { t = 'Reminders are on'; s = canReport() ? 'You will get the pending names at 7:00 PM.' : 'You will get a reminder at 6:00 and 6:30 PM, only when your entry is pending.'; a = '<button class="qe-btn gold" id="rem-test" onclick="remTest()">Send a test</button>'; }
   remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">${t}</div><div class="rem-s" id="rem-msg">${s}</div><div class="rem-acts">${a}${close}</div>`);
 }
 async function remTest() {
@@ -12933,6 +12749,7 @@ function openTrackerLink(search) {
   const q = new URLSearchParams(search);
   if (!currentUser) return;
   if (q.has('entry')) { remHide(); openQuickEntry(); }
+  else if (q.get('page') === 'pending') { remHide(); showPage('pendingReport'); }
   else if (q.get('page') === 'daily') { remHide(); loadAllFromSupabase().then(() => showPage('daily')).catch(() => showPage('daily')); }
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
@@ -12951,7 +12768,7 @@ async function loadReminderPage() {
     return;
   }
   const last = s.jobs.find(j => j.kind !== 'test');
-  const kinds = { first: '6:00 PM reminder', second: '6:30 PM reminder', summary: '7:00 PM list' };
+  const kinds = { first: '6:00 PM reminder', second: '6:30 PM reminder', summary: '7:00 PM list', inform: 'Message from admin or HR' };
   st.innerHTML = `<div class="rp-line"><span>Server</span><strong style="color:${s.ready ? 'var(--green)' : 'var(--red)'}">${s.ready ? 'Ready' : 'Not ready'}</strong></div>
     <div class="rp-line"><span>Pending today</span><strong>${s.pending.length ? s.pending.length + ': ' + s.pending.map(binText).join(', ') : 'Nobody'}</strong></div>
     <div class="rp-line"><span>Last reminder</span><strong>${last ? fmtDT(last.at) + ' · ' + (kinds[last.kind] || last.kind) + ' · ' + (last.done ? (last.sent || 0) + ' sent' + (last.failed ? ', ' + last.failed + ' failed' : '') : 'server did not answer') : 'None sent yet'}</strong></div>`;
@@ -12982,6 +12799,256 @@ submitLeave = async function() {
   await _submitLeaveBase();
   if (_remOnLeavePage) { _remOnLeavePage = false; setTimeout(remCheck, 600); }
 };
+
+// ═══════════════════════════════════════════════════════
+// PHASE 4 — PENDING ENTRY REPORT AND PERSON REPORT
+// ═══════════════════════════════════════════════════════
+function canReport() { return currentUser && (currentUser.role === 'admin' || currentUser.role === 'hr'); }
+let _prHolidays = [], _prRows = [], _prTab = 'pending';
+const PR_WA = '<svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 01-3.300-2.900c-.2-.4.2-.4.7-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1 2.200-.2 3.500a9.500 9.500 0 004.600 4.100c2.300.9 2.800.6 3.300.5.6 0 1.500-.6 1.700-1.200.2-.600.2-1.100.1-1.200l-.5-.3z"/></svg>';
+
+function prStaff() { return getUsers().filter(u => !['admin', 'hr'].includes(u.role) && !u.disabled && u.auditorName).sort((a, b) => a.auditorName.localeCompare(b.auditorName)); }
+function prDays(from, to) {
+  const out = [], d = new Date(from + 'T00:00:00'), end = new Date(to + 'T00:00:00');
+  while (d <= end && out.length < 400) { out.push(localIso(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+function prOffDay(iso) { return new Date(iso + 'T00:00:00').getDay() === 0 || _prHolidays.some(h => h.day === iso); }
+function prLeaves(name) { return (getGlobal().leaves || []).filter(l => l.auditor_name === name); }
+function prFullLeave(leaves, iso) { return leaves.some(l => l.leave_type === 'Full Day' && iso >= l.leave_date && iso <= (l.leave_date_end || l.leave_date)); }
+// Working days with no entry and no leave. Days before a person's first entry are not counted.
+function prPendingDays(name, from, to, entries) {
+  const mine = entries || getGlobal().entries.filter(e => e.auditor === name);
+  const done = new Set(mine.map(e => e.date)), leaves = prLeaves(name), today = _today();
+  let first = ''; done.forEach(d => { if (d && (!first || d < first)) first = d; });
+  return prDays(from, to > today ? today : to).filter(d => !done.has(d) && !prOffDay(d) && !prFullLeave(leaves, d) && (d === today || (first && d >= first)));
+}
+function prShort(iso) { return Number(iso.slice(8)) + ' ' + DD_MONTH_NAMES[Number(iso.slice(5, 7)) - 1]; }
+function prDayText(days) { return days.length <= 7 ? days.map(prShort).join(', ') : days.length + ' days, ' + prShort(days[0]) + ' to ' + prShort(days[days.length - 1]); }
+// Mobile number from Auditor Details, in WhatsApp form. Empty when not saved or not valid.
+function prMobile(user) {
+  const n = [user.auditorName, user.name, user.username].map(x => (x || '').trim().toLowerCase());
+  const rec = (getGlobal().auditorDetails || []).find(a => n.includes((a.aud_name || '').trim().toLowerCase()) && a.mobile)
+           || (getGlobal().auditorDetails || []).find(a => n.includes((a.owner || '').trim().toLowerCase()) && a.mobile);
+  let d = String(rec ? rec.mobile : '').replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '0') d = d.slice(1);
+  if (d.length === 10) d = '91' + d;
+  return d.length >= 11 && d.length <= 15 ? d : '';
+}
+function appLink() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?entry=1'; }
+function openWhatsApp(number, text) { window.open('https://wa.me/' + (number || '') + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
+
+async function initPendingPage() {
+  if (!canReport()) return;
+  const t = _today(), b = new Date(); b.setDate(b.getDate() - 6);
+  const f = document.getElementById('pr-from'), e = document.getElementById('pr-to');
+  if (!f.value) { f.value = localIso(b); e.value = t; }
+  f.max = e.max = t;
+  const m = new Date(); m.setDate(1);
+  if (!document.getElementById('ps-from').value) { document.getElementById('ps-from').value = localIso(m); document.getElementById('ps-to').value = t; }
+  document.getElementById('pr-table').innerHTML = '<p style="padding:1rem;color:var(--muted);font-size:.88rem">Loading…</p>';
+  try {
+    const [info] = await Promise.all([sbApi('POST', 'rpc/tracker_push_info', { body: {} }).catch(() => null), loadAllFromSupabase()]);
+    if (info) _prHolidays = info.holidays || [];
+  } catch(_) {}
+  if (!currentUser) return;
+  const sel = document.getElementById('ps-person'), cur = sel.value;
+  sel.innerHTML = '<option value="">Select person</option>' + prStaff().map(u => `<option value="${binText(u.username)}"${u.username === cur ? ' selected' : ''}>${binText(u.auditorName)}</option>`).join('');
+  prShowTab(_prTab);
+}
+function prShowTab(t) {
+  _prTab = t;
+  document.querySelectorAll('.pr-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.getElementById('pr-pending').style.display = t === 'pending' ? '' : 'none';
+  document.getElementById('pr-person').style.display = t === 'person' ? '' : 'none';
+  if (t === 'pending') renderPending(); else renderPerson();
+}
+
+function renderPending() {
+  const from = document.getElementById('pr-from').value, to = document.getElementById('pr-to').value, firm = document.getElementById('pr-firm').value;
+  document.getElementById('pr-note').textContent = '';
+  if (!from || !to || from > to) { document.getElementById('pr-table').innerHTML = emptyState('Select a correct date range.'); return; }
+  const by = {}; getGlobal().entries.forEach(e => (by[e.auditor] = by[e.auditor] || []).push(e));
+  const staff = prStaff().filter(u => !firm || u.firm === firm);
+  _prRows = staff.map(u => {
+    const mine = by[u.auditorName] || [];
+    return { u, days: prPendingDays(u.auditorName, from, to, mine), last: mine.reduce((m, e) => e.date > m ? e.date : m, ''), mobile: prMobile(u) };
+  }).filter(r => r.days.length).sort((a, b) => b.days.length - a.days.length || a.u.auditorName.localeCompare(b.u.auditorName));
+  const total = _prRows.reduce((n, r) => n + r.days.length, 0);
+  document.getElementById('pr-kpi').innerHTML = [['People pending', _prRows.length, 'var(--red)'], ['Pending days', total, 'var(--navy)'], ['Up to date', staff.length - _prRows.length, 'var(--green)'], ['Total people', staff.length, 'var(--navy)']]
+    .map(k => `<div class="stat-card"><div class="stat-label">${k[0]}</div><div class="stat-value" style="color:${k[2]}">${k[1]}</div></div>`).join('');
+  ['pr-all', 'pr-group', 'pr-excel'].forEach(id => document.getElementById(id).disabled = !_prRows.length);
+  document.getElementById('pr-table').innerHTML = _prRows.length ? renderTable(['Name', 'Firm', 'Pending days', 'No entry on', 'Last entry', 'Inform'], _prRows.map((r, i) => [
+    `<strong>${binText(r.u.auditorName)}</strong>`, binText(r.u.firm) || '—', `<strong>${r.days.length}</strong>`,
+    `<span class="pr-days">${r.days.slice(0, 10).map(d => `<span>${prShort(d)}</span>`).join('')}${r.days.length > 10 ? `<span>+${r.days.length - 10} more</span>` : ''}</span>`,
+    r.last ? fmtDate(r.last) : 'No entry yet',
+    `<span class="pr-row"><button class="pr-btn sm" onclick="prInform([${i}])">App</button><button class="pr-btn sm wa" onclick="prWhatsApp(${i})">${PR_WA}WhatsApp</button></span>`]))
+    : emptyState('Nobody is pending for these dates.');
+}
+
+// App notification: one person or everybody in the list
+async function prInform(list) {
+  const rows = list ? list.map(i => _prRows[i]) : _prRows;
+  if (!rows.length) return;
+  if (!list && !confirm('Send an app notification to ' + rows.length + (rows.length === 1 ? ' person?' : ' people?'))) return;
+  const note = document.getElementById('pr-note');
+  showLoading('Sending…', '');
+  try {
+    const r = await sbApi('POST', 'rpc/tracker_push_inform', { body: { p_people: rows.map(x => ({ username: x.u.username, text: prDayText(x.days) })) } });
+    let sent = 0;
+    if (r.job) { const s = await waitForJob(r.job); sent = s ? s.sent : 0; if (!s) sent = -1; }
+    const off = rows.filter(x => (r.off || []).includes(x.u.username)).map(x => x.u.auditorName);
+    const got = rows.length - off.length;
+    note.textContent = (got ? (sent === -1 ? 'The message is on its way to ' : sent ? 'Notification sent to ' : 'The notification could not be delivered to ') + got + (got === 1 ? ' person. ' : ' people. ') : '')
+      + (off.length ? 'Reminders are off for: ' + off.join(', ') + '. Please inform them on WhatsApp.' : '');
+    if (sent > 0 && !off.length) showToast('Notification sent', 'success');
+  } catch(e) { showToast('Not sent: ' + e.message, 'error'); }
+  finally { hideLoading(); }
+}
+async function waitForJob(job) {
+  for (let i = 0; i < 12; i++) {
+    await new Promise(r => setTimeout(r, i < 2 ? 1000 : 2000));
+    const s = await sbApi('POST', 'rpc/tracker_job_state', { body: { p_job: job } }).catch(() => null);
+    if (s && s.done) return s;
+  }
+  return null;
+}
+function prWhatsApp(i) {
+  const r = _prRows[i];
+  if (!r.mobile) showToast('No mobile number saved for ' + r.u.auditorName + '. Choose the contact in WhatsApp.', 'error');
+  openWhatsApp(r.mobile, 'Hello ' + r.u.auditorName + ',\nYour Task Tracker entry is pending for: ' + prDayText(r.days) + '.\nPlease add it today.\n' + appLink());
+}
+function prGroupText() {
+  const from = document.getElementById('pr-from').value, to = document.getElementById('pr-to').value, firm = document.getElementById('pr-firm').value;
+  return '*Pending entries' + (firm ? ', ' + firm : '') + '*\n' + (from === to ? fmtDate(from) : fmtDate(from) + ' to ' + fmtDate(to)) + '\n\n'
+    + _prRows.map((r, i) => (i + 1) + '. ' + r.u.auditorName + ': ' + prDayText(r.days)).join('\n') + '\n\nPlease add your entry today.\n' + appLink();
+}
+function prGroup() { if (_prRows.length) openWhatsApp('', prGroupText()); }
+
+// ── Person report ──
+let _psData = null;
+function renderPerson() {
+  const out = document.getElementById('ps-out'), un = document.getElementById('ps-person').value;
+  const from = document.getElementById('ps-from').value, to = document.getElementById('ps-to').value;
+  const u = getUsers().find(x => x.username === un);
+  _psData = null;
+  ['ps-pdf', 'ps-excel', 'ps-wa'].forEach(id => document.getElementById(id).disabled = true);
+  if (!u) { out.innerHTML = emptyState('Select a person to see the report.'); return; }
+  if (!from || !to || from > to) { out.innerHTML = emptyState('Select a correct date range.'); return; }
+  const all = getGlobal().entries.filter(e => e.auditor === u.auditorName);
+  const rows = all.filter(e => e.date >= from && e.date <= to).sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+  const leaves = prLeaves(u.auditorName).filter(l => l.leave_date <= to && (l.leave_date_end || l.leave_date) >= from);
+  const leaveDays = leaves.reduce((n, l) => n + (l.leave_type === 'Half Day' ? .5 : prDays(l.leave_date < from ? from : l.leave_date, (l.leave_date_end || l.leave_date) > to ? to : (l.leave_date_end || l.leave_date)).filter(d => !prOffDay(d)).length), 0);
+  const pending = prPendingDays(u.auditorName, from, to, all), count = s => rows.filter(e => e.status === s).length;
+  _psData = { u, from, to, rows, leaves, pending, sum: [
+    ['Entries', rows.length], ['Days with entry', new Set(rows.map(e => e.date)).size], ['Pending days', pending.length], ['Leave days', leaveDays],
+    ['Hours', rows.reduce((n, e) => n + (e.requiredTime || 0), 0)], ['Completed', count('Completed')], ['In Progress', count('In Progress')], ['Hold or not working', count('Hold') + count('Not Working')]] };
+  ['ps-pdf', 'ps-excel', 'ps-wa'].forEach(id => document.getElementById(id).disabled = false);
+  out.innerHTML = `<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">${_psData.sum.map(k => `<div class="stat-card"><div class="stat-label">${k[0]}</div><div class="stat-value">${k[1]}</div></div>`).join('')}</div>
+    ${pending.length ? `<div class="pr-note">No entry on: ${prDayText(pending)}</div>` : ''}
+    <div class="card"><div class="card-title">Entries</div><div class="table-wrap">${rows.length ? renderTable(['Date', 'Company', 'Task type', 'Task', 'Hours', 'Status', 'Remark'], rows.map(e => [fmtDate(e.date), binText(e.company), binText(e.tasktype), binText(e.task || e.manualTask) || '—', e.requiredTime || '—', badge(e.status), binText(e.remark) || '—'])) : emptyState('No entries in these dates.')}</div></div>
+    ${leaves.length ? `<div class="card"><div class="card-title">Leave</div><div class="table-wrap">${renderTable(['Date', 'Type', 'Reason'], leaves.map(l => [fmtDate(l.leave_date) + (l.leave_date_end ? ' to ' + fmtDate(l.leave_date_end) : ''), binText(l.leave_type + (l.session ? ', ' + l.session : '')), binText(l.reason)]))}</div></div>` : ''}`;
+}
+function psTitle() { return _psData.u.auditorName + ', ' + fmtDate(_psData.from) + ' to ' + fmtDate(_psData.to); }
+function psFile(ext) { return 'Work_Report_' + _psData.u.auditorName.replace(/[^\w]+/g, '_') + '_' + _psData.from + '_to_' + _psData.to + '.' + ext; }
+function loadLib(test, src) {
+  if (test()) return Promise.resolve();
+  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('Could not load the file tool. Check internet.')); document.head.appendChild(s); });
+}
+// On a phone the share menu opens (WhatsApp, Gmail …). On a computer the file is downloaded.
+async function shareOrSave(blob, name, title) {
+  const file = new File([blob], name, { type: blob.type });
+  if (isMobileDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title }); return; }
+    catch(e) { if (e.name === 'AbortError') return; }
+  }
+  saveBlob(blob, name);
+  showToast('File downloaded', 'success');
+}
+async function psPdf() {
+  if (!_psData) return;
+  showLoading('Preparing PDF…', '');
+  let blob;
+  try {
+    await loadLib(() => window.jspdf, 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await loadLib(() => window.jspdf.jsPDF.API.autoTable, 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    const d = _psData, doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 32, 68); doc.text('Work Report', 14, 16);
+    doc.setFontSize(11); doc.setFont('helvetica', 'normal'); doc.setTextColor(60); doc.text(psTitle() + (d.u.firm ? '   Firm: ' + d.u.firm : ''), 14, 23);
+    const st = { theme: 'grid', styles: { fontSize: 9, cellPadding: 2, overflow: 'linebreak', textColor: 40 }, headStyles: { fillColor: [15, 32, 68], textColor: 255 }, margin: { left: 14, right: 14 } };
+    doc.autoTable({ ...st, startY: 28, head: [d.sum.map(x => x[0])], body: [d.sum.map(x => String(x[1]))] });
+    let y = doc.lastAutoTable.finalY + 6;
+    if (d.pending.length) { doc.setFontSize(10); doc.setTextColor(132, 32, 41); const l = doc.splitTextToSize('No entry on: ' + prDayText(d.pending), 265); doc.text(l, 14, y); y += l.length * 5 + 2; }
+    doc.autoTable({ ...st, startY: y, head: [['Date', 'Company', 'Task type', 'Task', 'Hours', 'Status', 'Remark']], columnStyles: { 0: { cellWidth: 22 }, 4: { cellWidth: 14 }, 5: { cellWidth: 24 } },
+      body: d.rows.length ? d.rows.map(e => [fmtDate(e.date), e.company, e.tasktype, e.task || e.manualTask || '', e.requiredTime || '', e.status, e.remark || '']) : [[{ content: 'No entries in these dates.', colSpan: 7 }]] });
+    if (d.leaves.length) doc.autoTable({ ...st, startY: doc.lastAutoTable.finalY + 6, head: [['Leave date', 'Type', 'Reason']], body: d.leaves.map(l => [fmtDate(l.leave_date) + (l.leave_date_end ? ' to ' + fmtDate(l.leave_date_end) : ''), l.leave_type + (l.session ? ', ' + l.session : ''), l.reason]) });
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(8); doc.setTextColor(120); doc.text('Daily Task Tracker   Page ' + i + ' of ' + n, 283, 204, { align: 'right' }); }
+    blob = doc.output('blob');
+  } catch(e) { showToast('PDF not created: ' + e.message, 'error'); return; }
+  finally { hideLoading(); }
+  await shareOrSave(new Blob([blob], { type: 'application/pdf' }), psFile('pdf'), 'Work Report');
+}
+function sheetBlob(wb) { return new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
+function loadXlsx() { return loadLib(() => typeof XLSX !== 'undefined', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'); }
+function sheetOf(head, rows, widths) { const s = XLSX.utils.aoa_to_sheet([head].concat(rows)); s['!cols'] = widths.map(w => ({ wch: w })); return s; }
+async function psExcel() {
+  if (!_psData) return;
+  let blob;
+  try {
+    await loadXlsx();
+    const d = _psData, wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, sheetOf(['Work Report', ''], [['Name', d.u.auditorName], ['Firm', d.u.firm || ''], ['From', fmtDate(d.from)], ['To', fmtDate(d.to)]].concat(d.sum).concat([['No entry on', d.pending.map(fmtDate).join(', ')]]), [22, 50]), 'Summary');
+    XLSX.utils.book_append_sheet(wb, sheetOf(['Date', 'Month', 'Company', 'Task Type', 'Task', 'Hours', 'Status', 'Process Owner', 'Discussion', 'Impact', 'File Link', 'Remark'],
+      d.rows.map(e => [fmtDate(e.date), e.month, e.company, e.tasktype, e.task || e.manualTask || '', e.requiredTime || '', e.status, e.processOwner || '', e.discussion || '', e.impact || '', e.reportLink || '', e.remark || '']), [12, 11, 28, 22, 28, 8, 13, 18, 28, 20, 30, 28]), 'Entries');
+    if (d.leaves.length) XLSX.utils.book_append_sheet(wb, sheetOf(['From', 'To', 'Type', 'Reason'], d.leaves.map(l => [fmtDate(l.leave_date), fmtDate(l.leave_date_end || l.leave_date), l.leave_type + (l.session ? ', ' + l.session : ''), l.reason]), [12, 12, 20, 30]), 'Leave');
+    blob = sheetBlob(wb);
+  } catch(e) { showToast('Excel not created: ' + e.message, 'error'); return; }
+  await shareOrSave(blob, psFile('xlsx'), 'Work Report');
+}
+function psText() {
+  const d = _psData;
+  return '*Work Report: ' + d.u.auditorName + '*\n' + fmtDate(d.from) + ' to ' + fmtDate(d.to) + '\n\n' + d.sum.map(x => x[0] + ': ' + x[1]).join('\n') + (d.pending.length ? '\n\nNo entry on: ' + prDayText(d.pending) : '');
+}
+function psWhatsApp() { if (_psData) openWhatsApp('', psText()); }
+async function prExcel() {
+  if (!_prRows.length) return;
+  try {
+    await loadXlsx();
+    const wb = XLSX.utils.book_new(), f = document.getElementById('pr-from').value, t = document.getElementById('pr-to').value;
+    XLSX.utils.book_append_sheet(wb, sheetOf(['Name', 'Firm', 'Pending Days', 'No Entry On', 'Last Entry', 'Mobile'], _prRows.map(r => [r.u.auditorName, r.u.firm || '', r.days.length, r.days.map(fmtDate).join(', '), r.last ? fmtDate(r.last) : '', r.mobile]), [24, 8, 13, 60, 13, 16]), 'Pending');
+    await shareOrSave(sheetBlob(wb), 'Pending_Entries_' + f + '_to_' + t + '.xlsx', 'Pending entries');
+  } catch(e) { showToast('Excel not created: ' + e.message, 'error'); }
+}
+
+// ═══════════════════════════════════════════════════════
+// PHASE 5 — HR ROLE AND OWN PASSWORD
+// ═══════════════════════════════════════════════════════
+async function setHrRole(username, on) {
+  const u = getUsers().find(x => x.username === username);
+  if (!u) return;
+  if (!confirm(on ? 'Make ' + u.name + ' an HR user? HR can open only the Pending Entry Report and Leave. They will not add daily entries. Their old entries stay safe.' : 'Make ' + u.name + ' a normal user again?')) return;
+  u.role = on ? 'hr' : 'auditor';
+  if (await saveUsers(getUsers())) showToast(on ? u.name + ' is now an HR user' : u.name + ' is a normal user again', 'success');
+  renderUserList();
+}
+function openPasswordModal() {
+  ['cp-old', 'cp-new', 'cp-new2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cp-msg').textContent = '';
+  document.getElementById('profile-modal').style.display = 'none';
+  document.getElementById('cp-modal').style.display = 'flex';
+}
+async function saveOwnPassword() {
+  const v = id => document.getElementById(id).value, m = document.getElementById('cp-msg');
+  m.style.color = 'var(--red)';
+  if (v('cp-new').length < 6) { m.textContent = 'The new password must have at least 6 characters.'; return; }
+  if (v('cp-new') !== v('cp-new2')) { m.textContent = 'The new passwords do not match.'; return; }
+  try {
+    const r = await sbApi('POST', 'rpc/tracker_change_password', { body: { p_old: v('cp-old'), p_new: v('cp-new') } });
+    if (r === 'ok') { document.getElementById('cp-modal').style.display = 'none'; showToast('Password changed', 'success'); return; }
+    m.textContent = { wrong: 'The current password is not correct.', same: 'Choose a password different from the current one.', short: 'The new password must have at least 6 characters.', locked: 'Too many tries. Please wait 15 minutes.' }[r] || 'Password not changed. Please try again.';
+  } catch(e) { m.textContent = 'Password not changed: ' + e.message; }
+}
 
 updateInstallButton();
 setupPhoneFilters();
@@ -13458,6 +13525,16 @@ setupPhoneFilters();
   </div>
 </div>
 
+
+<!-- OWN PASSWORD -->
+<div class="modal-backdrop" id="cp-modal" style="display:none;z-index:9200">
+  <div class="modal-box">
+    <div class="modal-title" style="margin-bottom:1rem">Change Password</div>
+    <div class="form-group"><label>Current password</label><input type="password" id="cp-old" autocomplete="current-password"></div><div class="form-group"><label>New password (at least 6 characters)</label><input type="password" id="cp-new" autocomplete="new-password"></div><div class="form-group"><label>New password again</label><input type="password" id="cp-new2" autocomplete="new-password"></div>
+    <div id="cp-msg" style="font-size:.84rem;min-height:1.3em;margin-bottom:.6rem"></div>
+    <div style="display:flex;gap:.7rem"><button class="btn-secondary" style="flex:1" onclick="document.getElementById('cp-modal').style.display='none'">Cancel</button><button class="btn-primary" style="flex:1" onclick="saveOwnPassword()">Save</button></div>
+  </div>
+</div>
 
 <!-- EDIT USERNAME MODAL -->
 <div id="eu-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(15,32,68,.55);z-index:8000;align-items:center;justify-content:center;padding:1.5rem" onclick="if(event.target===this)closeEditUsernameModal()">
