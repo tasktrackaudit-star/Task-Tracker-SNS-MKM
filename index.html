@@ -12,11 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Task Tracker">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2044'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black%2C Arial%2C sans-serif' font-weight='900' font-size='24' letter-spacing='-1' fill='%23ffffff'%3ESNS%3C/text%3E%3C/svg%3E">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://adygelbbpxejvjrnosnf.supabase.co" crossorigin>
 <style>
   :root {
     --navy:#0f2044;--navy2:#1a3260;--blue:#2557a7;--accent:#f0a500;--accent2:#ffc845;
@@ -892,7 +891,7 @@
   body.is-hr .nav-item:not(.hr-ok),body.is-hr .nav-section,body.is-hr .m-nav button:not(.hr-ok){display:none!important}
   .hr-only{display:none}
   body.is-hr .nav-item.hr-only,body.is-admin .nav-item.hr-only{display:flex}
-  @media(max-width:768px){#page-pendingReport .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#page-pendingReport .filter-group:has(select){grid-column:1/-1}#page-pendingReport .filter-group{min-width:0!important}
+  @media(max-width:768px){#page-pendingReport .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#page-pendingReport .fg-wide{grid-column:1/-1}#page-pendingReport .filter-group{min-width:0!important}
     #page-pendingReport .filter-group input{width:100%;min-width:0}.pr-acts .pr-btn{flex:1 1 100%;justify-content:center}.pr-tabs button{flex:1}
     table.m-cards .pr-row{justify-content:flex-end}}
 </style>
@@ -2548,7 +2547,7 @@
     <div class="page" id="page-pendingReport">
       <div class="pr-tabs"><button data-t="pending" onclick="prShowTab('pending')">Pending Entries</button><button data-t="person" onclick="prShowTab('person')">Person Report</button></div>
       <div id="pr-pending">
-        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group"><label>From</label><input type="date" id="pr-from" onchange="renderPending()"></div><div class="filter-group"><label>To</label><input type="date" id="pr-to" onchange="renderPending()"></div><div class="filter-group"><label>Firm</label><select id="pr-firm" onchange="renderPending()"><option value="">All Firms</option><option>SNS</option><option>MKM</option></select></div></div>
+        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group"><label>From</label><input type="date" id="pr-from" onchange="renderPending()"></div><div class="filter-group"><label>To</label><input type="date" id="pr-to" onchange="renderPending()"></div><div class="filter-group fg-wide"><label>Firm</label><select id="pr-firm" onchange="renderPending()"><option value="">All Firms</option><option>SNS</option><option>MKM</option></select></div></div>
         <div class="stats-grid" id="pr-kpi" style="grid-template-columns:repeat(4,1fr)"></div>
         <div class="pr-acts">
           <button class="pr-btn main" id="pr-all" onclick="prInform()">Inform everyone in the app</button>
@@ -2559,7 +2558,7 @@
         <div class="card"><div class="card-title">Who has not added an entry</div><div class="table-wrap" id="pr-table"></div></div>
       </div>
       <div id="pr-person" style="display:none">
-        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group" style="min-width:200px"><label>Person</label><select id="ps-person" onchange="renderPerson()"></select></div><div class="filter-group"><label>From</label><input type="date" id="ps-from" onchange="renderPerson()"></div><div class="filter-group"><label>To</label><input type="date" id="ps-to" onchange="renderPerson()"></div></div>
+        <div class="filter-bar" style="margin-bottom:1rem"><div class="filter-group fg-wide" style="min-width:200px"><label>Person</label><select id="ps-person" onchange="renderPerson()"></select></div><div class="filter-group"><label>From</label><input type="date" id="ps-from" onchange="renderPerson()"></div><div class="filter-group"><label>To</label><input type="date" id="ps-to" onchange="renderPerson()"></div></div>
         <div class="pr-acts">
           <button class="pr-btn main" id="ps-pdf" onclick="psPdf()">Share PDF</button>
           <button class="pr-btn" id="ps-excel" onclick="psExcel()">Share Excel</button>
@@ -2715,7 +2714,7 @@ const USER_COLS = 'username,name,auditor_name,role,disabled,reset_requested,firm
 async function sbApi(method, table, opts = {}) {
   const c = getSbConfig();
   if (!c) throw new Error('No Supabase config');
-  if (method === 'DELETE') await checkSignedIn();
+  if (method === 'DELETE') { const [t, ...w] = table.split('?'); await sbDelete(t, w.join('?')); return null; }
   let url = c.url.replace(/\/$/, '') + '/rest/v1/' + table;
   const params = new URLSearchParams();
   if (opts.filter) Object.entries(opts.filter).forEach(([k,v]) => params.set(k, v));
@@ -2732,6 +2731,7 @@ async function sbApi(method, table, opts = {}) {
     headers,
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
   });
+  if (method !== 'GET' && !table.startsWith('rpc/')) _writes++;
   if (!res.ok) {
     const txt = await res.text();
     if (txt.includes('TRACKER_SIGN_IN')) { sessionEnded(); throw new Error('Please sign in again.'); }
@@ -2750,27 +2750,34 @@ async function sbApi(method, table, opts = {}) {
 }
 
 // ── Fetch ALL rows from a table, bypassing Supabase's 1000-row default limit ──
+const PAGE_SIZE = 1000;
+async function fetchPage(table, from) {
+  const c = getSbConfig();
+  if (!c) throw new Error('No Supabase config');
+  const res = await fetch(c.url.replace(/\/$/, '') + '/rest/v1/' + table, {
+    method: 'GET',
+    headers: sbHeaders({ 'Range': `${from}-${from + PAGE_SIZE - 1}`, 'Range-Unit': 'items', 'Prefer': 'count=none' })
+  });
+  if (res.status === 416) return [];   // past the last record
+  if (!res.ok) throw new Error('Could not load ' + table.split('?')[0] + ' (' + res.status + ')');
+  const rows = await res.json();
+  return Array.isArray(rows) ? rows : [];
+}
+// The size from last time tells how many pages to ask for at once. If there is more, it continues.
+let _tableSizes = {};
+try { _tableSizes = JSON.parse(localStorage.getItem('dtt_sizes') || '{}') || {}; } catch(_) {}
 async function fetchAllPages(table) {
-  const PAGE_SIZE = 1000;
-  let allRows = [];
-  let from = 0;
-  while (true) {
-    const c = getSbConfig();
-    if (!c) throw new Error('No Supabase config');
-    const url = c.url.replace(/\/$/, '') + '/rest/v1/' + table;
-    const res = await fetch(url, {
-      method: 'GET',
-      headers: sbHeaders({ 'Range': `${from}-${from + PAGE_SIZE - 1}`, 'Range-Unit': 'items', 'Prefer': 'count=none' })
-    });
-    if (res.status === 416) break;   // past the last record
-    if (!res.ok) throw new Error('Could not load ' + table.split('?')[0] + ' (' + res.status + ')');
-    const rows = await res.json();
-    if (!Array.isArray(rows) || rows.length === 0) break;
-    allRows = allRows.concat(rows);
-    if (rows.length < PAGE_SIZE) break; // last page
-    from += PAGE_SIZE;
-  }
-  return allRows;
+  const name = table.split('?')[0];
+  const n = Math.min(60, Math.max(1, Math.ceil(((_tableSizes[name] || 0) + 1) / PAGE_SIZE)));
+  const pages = await Promise.all(Array.from({ length: n }, (_, i) => fetchPage(table, i * PAGE_SIZE)));
+  while (pages[pages.length - 1].length === PAGE_SIZE) pages.push(await fetchPage(table, pages.length * PAGE_SIZE));
+  // A record can arrive twice if somebody deletes one in the same second
+  const seen = new Set(), rows = [];
+  pages.forEach(p => p.forEach(r => { if (r.id != null) { if (seen.has(r.id)) return; seen.add(r.id); } rows.push(r); }));
+  // A short page in the middle means records moved while loading. Read again one by one.
+  if (pages.slice(0, -1).some((p, i) => p.length < PAGE_SIZE && pages.slice(i + 1).some(x => x.length))) { _tableSizes[name] = 0; return fetchAllPages(table); }
+  if (_tableSizes[name] !== rows.length) { _tableSizes[name] = rows.length; try { localStorage.setItem('dtt_sizes', JSON.stringify(_tableSizes)); } catch(_) {} }
+  return rows;
 }
 
 // ── Load all data from Supabase ──
@@ -2790,9 +2797,45 @@ async function sbExists(table, id) {
 let _usersLoadedFromDb = false;
 let _prevUsers = [];      // users exactly as they are in the database
 
-async function loadAllFromSupabase() {
+let _loadedAt = 0, _loadPromise = null, _saving = 0, _writes = 0, _detailsAt = 0, _detailsPromise = Promise.resolve();
+const _wantDelete = new Set();   // entries the user really asked to delete
+
+function loadAllFromSupabase() {
+  if (!_loadPromise) _loadPromise = loadAllOnce().finally(() => { _loadPromise = null; });
+  return _loadPromise;
+}
+// Shows the page at once with the data in hand, then again if newer data came
+function showThenRefresh(id, draw, maxAge) {
+  draw();
+  if (Date.now() - _loadedAt < (maxAge ?? 30000)) return;
+  loadAllFromSupabase().then(() => { if (currentUser && _currentPageId() === id) draw(); }).catch(() => {});
+}
+function withCharts(id, draw) {
+  if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') return draw();
+  loadLib(() => typeof Chart !== 'undefined', 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js')
+    .then(() => loadLib(() => typeof ChartDataLabels !== 'undefined', 'https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js'))
+    .then(() => { if (_currentPageId() === id) draw(); }).catch(e => showToast(e.message, 'error'));
+}
+// Auditor details hold the profile photos, the heaviest part. They load after the app is open.
+function loadDetails() {
+  _detailsPromise = fetchAllPages('auditor_details?select=*&order=id.asc').then(rows => {
+    if (!SB_CACHE.global || !currentUser) return;
+    SB_CACHE.global.auditorDetails = rows;
+    _detailsAt = Date.now();
+    showMyPosition();
+    const id = _currentPageId();
+    if (id === 'auditorDetails') initAuditorDetailPage();
+    if (id === 'pendingReport') prShowTab(_prTab);
+  }).catch(e => console.warn('Auditor details did not load:', e.message));
+  return _detailsPromise;
+}
+const copyRows = g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, Array.isArray(v) ? v.map(x => x && typeof x === 'object' ? { ...x } : x) : v]));
+
+async function loadAllOnce(again = 0) {
   const failed = [];
-  const oldGlobal = SB_CACHE.global, oldUsers = SB_CACHE.users;
+  await _syncPromise.catch(() => {});
+  const writesBefore = _writes;
+  const oldGlobal = SB_CACHE.global ? { ...SB_CACHE.global } : null, oldUsers = SB_CACHE.users;
   const load = async (name, query) => {
     for (let attempt = 0; attempt < 2; attempt++) {
       try { return await fetchAllPages(query); }
@@ -2801,7 +2844,7 @@ async function loadAllFromSupabase() {
     failed.push(name);
     return [];
   };
-  const [entries, companies, taskTypes, subTasksRaw, acRaw, attRaw, users, dueDatesRaw, annsRaw, partiesRaw, auditorDetailsRaw, companyGroupsRaw, leavesRaw] = await Promise.all([
+  const [entries, companies, taskTypes, subTasksRaw, acRaw, attRaw, users, dueDatesRaw, annsRaw, partiesRaw, companyGroupsRaw, leavesRaw, me] = await Promise.all([
     load('entries', 'entries?select=*&order=id.asc'),
     load('companies', 'companies?select=id,name,owner&order=id.asc'),
     load('task types', 'task_types?select=id,name,owner&order=id.asc'),
@@ -2812,18 +2855,23 @@ async function loadAllFromSupabase() {
     load('due dates', 'due_dates?select=*&order=due_date.asc,id.asc'),
     load('announcements', 'announcements?select=*&order=created_at.desc'),
     load('parties', 'parties?select=*&order=id.asc'),
-    load('auditor details', 'auditor_details?select=*&order=id.asc'),
     load('company groups', 'company_groups?select=*&order=id.asc'),
-    load('leaves', 'leaves?select=*&order=leave_date.desc,id.desc')
+    load('leaves', 'leaves?select=*&order=leave_date.desc,id.desc'),
+    sbApi('POST', 'rpc/tracker_me', { body: {} }).catch(() => undefined)
   ]);
   // An ended sign in gives empty lists, not errors. Never show those as "no data".
-  const me = await sbApi('POST', 'rpc/tracker_me', { body: {} }).catch(() => undefined);
   if (me === null) { sessionEnded(); throw new Error('Please sign in again.'); }
+  if (!getToken()) throw new Error('Signed out.');
+  // Something was saved while this was loading, so this copy may be old. Read once more.
+  if (oldGlobal && (_saving || _writes !== writesBefore)) {
+    if (again < 3) return loadAllOnce(again + 1);
+    return me;   // keep what is on screen; the next refresh will bring the rest
+  }
   if (!failed.includes('users') && users.length) _usersLoadedFromDb = true;
   if (failed.length) setTimeout(() => showToast('Could not load: ' + failed.join(', ') + '. Check internet and refresh.', 'error'), 400);
 
   const safeArr = v => Array.isArray(v) ? v : [];
-  SB_CACHE.global = {
+  const fresh = {
     companies: safeArr(companies).map(c => ({id: c.id ? Number(c.id) : null, name: c.name, owner: c.owner || ''})),
     taskTypes: safeArr(taskTypes).map(t => ({id: t.id ? Number(t.id) : null, name: t.name, owner: t.owner || ''})),
     subTasks: safeArr(subTasksRaw).map(s => ({id: s.id ? Number(s.id) : null, company: s.company, taskType: s.task_type, name: s.name, owner: s.owner || ''})),
@@ -2844,7 +2892,7 @@ async function loadAllFromSupabase() {
     })),
     auditors: [],
     parties: safeArr(partiesRaw).map(p => ({...p})),
-    auditorDetails: safeArr(auditorDetailsRaw).map(a => ({...a})),
+    auditorDetails: oldGlobal ? oldGlobal.auditorDetails : [],
     companyGroups: safeArr(companyGroupsRaw).map(r => ({id: r.id, auditor: r.auditor, company: r.company, group_name: r.group_name})),
     announcements: safeArr(annsRaw).map(a => ({
       id: a.id, title: a.title, message: a.message,
@@ -2866,11 +2914,14 @@ async function loadAllFromSupabase() {
   if (oldGlobal) {
     const keys = { 'entries':'entries', 'companies':'companies', 'task types':'taskTypes', 'sub tasks':'subTasks',
       'auditor companies':'auditorCompany', 'auditor task types':'auditorTaskType', 'due dates':'dueDates',
-      'announcements':'announcements', 'parties':'parties', 'auditor details':'auditorDetails',
+      'announcements':'announcements', 'parties':'parties',
       'company groups':'companyGroups', 'leaves':'leaves' };
-    failed.forEach(n => { if (keys[n] && oldGlobal[keys[n]]) SB_CACHE.global[keys[n]] = oldGlobal[keys[n]]; });
+    failed.forEach(n => { if (keys[n] && oldGlobal[keys[n]]) fresh[keys[n]] = oldGlobal[keys[n]]; });
   }
-  _prevGlobal = JSON.parse(JSON.stringify(SB_CACHE.global));
+  // Same object, new lists: a save that is being prepared always works on the latest data
+  if (SB_CACHE.global) Object.assign(SB_CACHE.global, fresh); else SB_CACHE.global = fresh;
+  _prevGlobal = copyRows(SB_CACHE.global);
+  if (!failed.length) _loadedAt = Date.now();
   const rawUsers = safeArr(users);
   SB_CACHE.users = rawUsers.map(u => ({
     username: u.username, name: u.name,
@@ -2888,9 +2939,22 @@ async function loadAllFromSupabase() {
   if (failed.includes('users') && oldUsers && oldUsers.length) SB_CACHE.users = oldUsers;
   // Use the latest role and name of the signed in person
   if (currentUser) currentUser = SB_CACHE.users.find(u => u.username === currentUser.username) || currentUser;
+  if (currentUser && Date.now() - _detailsAt > 600000) loadDetails();
+  return me;
 }
 
 // ── getGlobal / saveGlobal ──
+const _entryIndex = new WeakMap();
+// Is there an entry for this due date? One index per list instead of reading the list again for every due date.
+function hasEntryFor(entries, d, completed) {
+  let ix = _entryIndex.get(entries);
+  if (!ix || ix.w !== _writes || ix.n !== entries.length) {
+    ix = { w: _writes, n: entries.length, all: new Set(), done: new Set() };
+    entries.forEach(e => { const k = JSON.stringify([e.auditor, e.company, e.tasktype]); ix.all.add(k); if (e.status === 'Completed') ix.done.add(k); });
+    _entryIndex.set(entries, ix);
+  }
+  return (completed ? ix.done : ix.all).has(JSON.stringify([d.auditor, d.company, d.taskType]));
+}
 function getGlobal() { return SB_CACHE.global; }
 // ── Track pending sync so logout can wait for it ──
 let _syncPromise = Promise.resolve();
@@ -2898,20 +2962,28 @@ let _syncPromise = Promise.resolve();
 async function saveGlobal(g) {
   SB_CACHE.global = g;
   // One save at a time, so two saves can never overlap
+  _saving++;
   const run = _syncPromise.catch(() => {}).then(async () => {
-    const snap = JSON.parse(JSON.stringify(g));
-    const done = JSON.parse(JSON.stringify(_prevGlobal));   // what the database really has
+    // Only entries the user asked to delete may go. Anything else missing here is put back.
+    const asked = new Set(_wantDelete);
+    if (asked.size) g.entries = g.entries.filter(e => !asked.has(e.id));
+    const have = new Set(g.entries.map(e => e.id));
+    _prevGlobal.entries.forEach(e => { if (!have.has(e.id) && !asked.has(e.id)) g.entries.push({ ...e }); });
+    const snap = copyRows(g);
+    const done = copyRows(_prevGlobal);   // what the database really has
     try {
       await syncGlobalToSupabase(snap, done);
       _prevGlobal = snap;
     } catch(e) {
       // Show only what is really saved. Failed items must not look saved.
       _prevGlobal = done;
-      g.entries         = JSON.parse(JSON.stringify(done.entries));
-      g.auditorCompany  = JSON.parse(JSON.stringify(done.auditorCompany));
-      g.auditorTaskType = JSON.parse(JSON.stringify(done.auditorTaskType));
+      // An entry added in the meantime waits for its own save, so it is kept.
+      const known = new Set([...snap.entries, ...done.entries].map(e => e.id)), later = g.entries.filter(e => !known.has(e.id));
+      const back = copyRows({ entries: done.entries, auditorCompany: done.auditorCompany, auditorTaskType: done.auditorTaskType });
+      back.entries.push(...later);
+      Object.assign(g, back);
       throw e;
-    }
+    } finally { _saving--; _writes++; asked.forEach(id => _wantDelete.delete(id)); }
   });
   _syncPromise = run;
   return run;
@@ -2937,14 +3009,16 @@ async function checkSignedIn() {
   if (!me) { sessionEnded(); throw new Error('Please sign in again.'); }
 }
 async function sbDelete(table, whereClause) {
-  await checkSignedIn();
   const c = getSbConfig();
   const url = c.url.replace(/\/$/, '') + '/rest/v1/' + table + '?' + whereClause;
   const res = await fetch(url, {
     method: 'DELETE',
-    headers: sbHeaders({ 'Prefer': 'return=minimal' })
+    headers: sbHeaders({ 'Prefer': 'return=representation' })
   });
-  if (!res.ok) { const t = await res.text(); throw new Error(`DELETE ${table}: ${t}`); }
+  _writes++;
+  const t = await res.text();
+  if (!res.ok) throw new Error(`DELETE ${table}: ${t}`);
+  if (!t || t === '[]') await checkSignedIn();
 }
 
 // ── Convert entry object → Supabase row ──
@@ -3000,7 +3074,7 @@ async function syncGlobalToSupabase(g, prev) {
     Object.assign(p, JSON.parse(JSON.stringify(e)));
   }
   // Deleted entries (the database keeps a copy for the Recycle Bin)
-  for (const id of prev.entries.filter(e => !currIds.has(e.id)).map(e => e.id)) {
+  for (const id of prev.entries.filter(e => !currIds.has(e.id) && _wantDelete.has(e.id)).map(e => e.id)) {
     await sbDelete('entries', 'id=eq.' + id);
     prev.entries = prev.entries.filter(e => e.id !== id);
   }
@@ -3117,22 +3191,20 @@ async function startApp() {
   ['dtt_users_cache', 'dtt_session'].forEach(k => localStorage.removeItem(k));
   if (!getToken()) { hideLoading(); document.getElementById('auth-screen').style.display = 'flex'; return; }
   showLoading('Opening your tracker…', 'Please wait', true);
-  let me;
-  try { me = await sbApi('POST', 'rpc/tracker_me', { body: {} }); }
-  catch(e) { hideLoading(); showLoadRetry(); return; }
-  if (!me) { hideLoading(); localStorage.removeItem(TOKEN_KEY); document.getElementById('auth-screen').style.display = 'flex'; return; }
-  await enterApp(me);
+  await enterApp();
 }
 
 // Loads the data and opens the app for the signed in person
-async function enterApp(me) {
-  try { await loadAllFromSupabase(); } catch(e) { hideLoading(); if (getToken()) showLoadRetry(); return; }
+async function enterApp(user) {
+  let me;
+  try { me = await loadAllFromSupabase() || user; } catch(e) { hideLoading(); if (getToken()) showLoadRetry(); return; }
   hideLoading();
   // If the list did not load, stop and ask to retry. Nothing is created or deleted here.
-  if (!SB_CACHE.users.length) { showLoadRetry(); return; }
+  if (!me || !SB_CACHE.users.length) { showLoadRetry(); return; }
   currentUser = SB_CACHE.users.find(u => u.username === me.username);
   if (!currentUser) { showLoadRetry(); return; }
   initApp();
+  loadDetails();
 }
 
 // The sign in has ended (signed out elsewhere, password reset, or account switched off)
@@ -3148,7 +3220,7 @@ function clearSignedIn() {
   remStop();
   currentUser = null;
   SB_CACHE.global = null; SB_CACHE.users = []; _prevGlobal = null; _prevUsers = []; _usersLoadedFromDb = false;
-  _tktCache = []; _tktLoaded = false; qe = null; _prRows = []; _psData = null;
+  _tktCache = []; _tktLoaded = false; qe = null; _prRows = []; _psData = null; _loadedAt = 0; _detailsAt = 0; _wantDelete.clear();
   document.getElementById('app').style.display = 'none';
   document.getElementById('qe-overlay').classList.remove('open');
   document.body.classList.remove('is-admin', 'is-hr');
@@ -3505,6 +3577,21 @@ function doLogout() {
 // ═══════════════════════════════════════════════════════
 // APP INIT
 // ═══════════════════════════════════════════════════════
+// Position from auditor details if available, else role
+function showMyPosition() {
+  var g   = getGlobal();
+  var rows = (g && g.auditorDetails) || [];
+  var audName = (currentUser.auditorName || currentUser.name || '').trim().toLowerCase();
+  var uname   = (currentUser.username || '').trim().toLowerCase();
+  var rec = rows.find(function(a) {
+    var an = (a.aud_name||'').trim().toLowerCase();
+    var ow = (a.owner||'').trim().toLowerCase();
+    return an===audName || ow===audName || ow===uname || an===uname;
+  });
+  var label = (rec && rec.position) ? rec.position
+            : (currentUser.role==='admin' ? 'Administrator' : (currentUser.role==='leader' ? 'Team Leader' : currentUser.role==='hr' ? 'HR' : 'Auditor'));
+  document.getElementById('sidebar-role').textContent = label;
+}
 function initApp() {
   document.getElementById('auth-screen').style.display='none';
   document.getElementById('app').style.display='block';
@@ -3512,21 +3599,7 @@ function initApp() {
   document.body.classList.toggle('is-hr', currentUser.role==='hr');
   document.getElementById('sidebar-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
   document.getElementById('sidebar-username').textContent = currentUser.name;
-  // Show position from auditor_details if available, else role
-  (function() {
-    var g   = getGlobal();
-    var rows = (g && g.auditorDetails) || [];
-    var audName = (currentUser.auditorName || currentUser.name || '').trim().toLowerCase();
-    var uname   = (currentUser.username || '').trim().toLowerCase();
-    var rec = rows.find(function(a) {
-      var an = (a.aud_name||'').trim().toLowerCase();
-      var ow = (a.owner||'').trim().toLowerCase();
-      return an===audName || ow===audName || ow===uname || an===uname;
-    });
-    var label = (rec && rec.position) ? rec.position
-              : (currentUser.role==='admin' ? 'Administrator' : (currentUser.role==='leader' ? 'Team Leader' : currentUser.role==='hr' ? 'HR' : 'Auditor'));
-    document.getElementById('sidebar-role').textContent = label;
-  })();
+  showMyPosition();
   // Show/hide admin-only nav items
   document.querySelectorAll('.nav-admin-only').forEach(function(el) {
     el.style.display = currentUser.role === 'admin' ? '' : 'none';
@@ -3942,28 +4015,18 @@ function showPage(id) {
       renderDatabase();
     }
   }
-  if(id==='attendance') { loadAllFromSupabase().then(function(){ hideLoading(); renderAttendance(); }).catch(function(){ hideLoading(); renderAttendance(); }); }
-  if(id==='ownerReport') {
-    // Always reload fresh data so deleted master items are reflected
-    showLoading('Loading…', 'Refreshing data');
-    loadAllFromSupabase().then(function() {
-      hideLoading();
-      renderOwnerReport();
-    }).catch(function() {
-      hideLoading();
-      renderOwnerReport(); // render with cached data if reload fails
-    });
-  }
+  if(id==='attendance') showThenRefresh(id, renderAttendance);
+  if(id==='ownerReport') showThenRefresh(id, renderOwnerReport);
   if(id==='daily') renderDaily();
   if(id==='tickets')  initTickets();
   if(id==='calendar') renderCalendar();
-  if(id==='visualReports') initVisualReports();
+  if(id==='visualReports') withCharts(id, initVisualReports);
   if(id==='announcements') renderAnnouncementList();
   if(id==='parties') initPartyPage();
-  if(id==='auditorDetails') initAuditorDetailPage();
+  if(id==='auditorDetails') { initAuditorDetailPage(); if (Date.now() - _detailsAt > 60000) loadDetails(); }
   if(id==='companyGroups') initCompanyGroupsPage();
   if(id==='dueDateForm') initDueDateForm();
-  if(id==='dueDateReport') initDueDateReport();
+  if(id==='dueDateReport') withCharts(id, initDueDateReport);
   if(id==='weeklyReport') initWeeklyReport();
   if(id==='leaveForm') initLeaveForm();
   if(id==='accessMgmt') initAccessMgmt();
@@ -4670,7 +4733,7 @@ function renderDatabase() {
 
   const totalRows = entries.length;
   if (isPhone()) entries = entries.slice(0, _dbLimit);
-  const rows = entries.map(e => {
+  const cells = e => {
     const linkCell = (function(rl) {
       if (!rl) return '—';
       // Support multiple comma-separated URLs
@@ -4700,8 +4763,8 @@ function renderDatabase() {
          dueDateCell,ageingCell,reqTimeCell,
          e.critical||'—',e.discussion||'—',e.impact||'—',e.processOwner||'—',e.manualTask||'—',linkCell,remarkCell,actionCell]
       : base;
-  });
-  document.getElementById('db-table').innerHTML=(entries.length?renderTable(headers,rows):emptyState('No records found.'))
+  };
+  document.getElementById('db-table').innerHTML=(entries.length?renderTable(headers,entries,cells,'db-table'):emptyState('No records found.'))
     + (totalRows > entries.length ? `<button class="m-more-btn" onclick="_dbLimit+=60;renderDatabase()">Show more (${totalRows - entries.length} left)</button>` : '');
   syncDbTopScroll();
 }
@@ -4842,6 +4905,7 @@ async function deleteEntry(entryId) {
   const g = getGlobal();
   const idx = g.entries.findIndex(x => x.id === entryId);
   if (idx === -1) return;
+  _wantDelete.add(entryId);
   g.entries.splice(idx, 1);
   showLoading('Deleting…', '');
   try { await saveGlobal(g); showToast('Entry deleted ✓', 'success'); }
@@ -5488,7 +5552,7 @@ function renderOwnerReport() {
   var inProgress = kpiInProgress;
   var hold       = kpiHold;
   var overdue    = dueDates.filter(function(d){
-    var done = entries.some(function(e){ return e.auditor===d.auditor&&e.company===d.company&&e.tasktype===d.taskType&&e.status==='Completed'; });
+    var done = hasEntryFor(entries, d, true);
     return !done && d.dueDate && d.dueDate < todayStr;
   }).length;
   var pct = total ? Math.round(completed/total*100) : 0;
@@ -5585,8 +5649,8 @@ function renderOwnerReport() {
 
   // ── Due Date Status Table ──
   var ddRows = dueDates.map(function(d){
-    var done = entries.some(function(e){ return e.auditor===d.auditor&&e.company===d.company&&e.tasktype===d.taskType&&e.status==='Completed'; });
-    var hasWork = entries.some(function(e){ return e.auditor===d.auditor&&e.company===d.company&&e.tasktype===d.taskType; });
+    var done = hasEntryFor(entries, d, true);
+    var hasWork = hasEntryFor(entries, d, false);
     var isOvd = !done && d.dueDate && d.dueDate < todayStr;
     var status = done ? '<span style="color:#16a34a;font-weight:700">✓ Completed</span>'
                : isOvd ? '<span style="color:#dc2626;font-weight:700">⚠ Overdue</span>'
@@ -5667,7 +5731,7 @@ function getOwnerReportData() {
   });
   // Due date rows
   dueDates.forEach(function(d){
-    var done  = entries.some(function(e){ return e.auditor===d.auditor&&e.company===d.company&&e.tasktype===d.taskType&&e.status==='Completed'; });
+    var done  = hasEntryFor(entries, d, true);
     var isOvd = !done && d.dueDate && d.dueDate < todayStr;
     var st    = done ? 'Completed' : isOvd ? 'Overdue' : 'Pending';
     rows.push({ Section:'Due Dates', Auditor:d.auditor, Total:'', Completed:'', 'In Progress':'', Hold:'', 'Completion %':'', Company:d.company, 'Task Type':d.taskType, 'Due Date':d.dueDate||'', Status:st, Remark:d.remark||'' });
@@ -6374,7 +6438,7 @@ async function addCompany() {
     const newId = (inserted && inserted[0]) ? inserted[0].id : null;
     g.companies.push({ id: newId, name: v, owner });
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     document.getElementById('add-company-name').value = '';
     renderCompanyList(); populateMasterSelects();
     showToast('Company added ✓', 'success');
@@ -6401,7 +6465,7 @@ async function deleteCompany(idx) {
     else await sbDelete('companies', `name=eq.${encodeURIComponent(rec.name)}&owner=eq.${encodeURIComponent(rec.owner||'')}`);
     g.companies.splice(gIdx, 1);
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     renderCompanyList(); populateMasterSelects();
     showToast('Deleted ✓', 'success');
   } catch(e) { showToast('Delete failed: ' + e.message, 'error'); }
@@ -6503,7 +6567,7 @@ async function saveMdEdit() {
       else await sbUpdate('sub_tasks', `company=eq.${encodeURIComponent(rec.company)}&task_type=eq.${encodeURIComponent(rec.taskType)}&name=eq.${encodeURIComponent(oldName)}&owner=eq.${encodeURIComponent(oldOwner)}`, { name: newName, company: newCo, task_type: newTt });
       g.subTasks[idx] = {...rec, name:newName, company:newCo, taskType:newTt};
     }
-    SB_CACHE.global = g; _prevGlobal = JSON.parse(JSON.stringify(g));
+    SB_CACHE.global = g; _prevGlobal = copyRows(g);
     showToast('Updated ✓','success');
     renderCompanyList(); renderTaskTypeList(); renderSubTaskList(); populateMasterSelects();
   } catch(e) { console.error('Edit save error:', e); showToast('Failed to save: '+e.message,'error'); }
@@ -6545,7 +6609,7 @@ async function addTaskType() {
     const newId = (inserted && inserted[0]) ? inserted[0].id : null;
     g.taskTypes.push({ id: newId, name: v, owner });
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     document.getElementById('add-tasktype-name').value = '';
     renderTaskTypeList(); populateMasterSelects();
     showToast('Task Type added ✓', 'success');
@@ -6571,7 +6635,7 @@ async function deleteTaskType(idx) {
     else await sbDelete('task_types', `name=eq.${encodeURIComponent(rec.name)}&owner=eq.${encodeURIComponent(rec.owner||'')}`);
     g.taskTypes.splice(gIdx, 1);
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     renderTaskTypeList(); populateMasterSelects();
     showToast('Deleted ✓', 'success');
   } catch(e) { showToast('Delete failed: ' + e.message, 'error'); }
@@ -6617,7 +6681,7 @@ async function addSubTask() {
     const newId = (inserted && inserted[0]) ? inserted[0].id : null;
     g.subTasks.push({ id: newId, company, taskType, name, owner });
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     document.getElementById('add-st-name').value = '';
     renderSubTaskList();
     showToast('Sub Task added ✓', 'success');
@@ -6643,7 +6707,7 @@ async function deleteSubTask(idx) {
     else await sbDelete('sub_tasks', `company=eq.${encodeURIComponent(row.company)}&task_type=eq.${encodeURIComponent(row.taskType)}&name=eq.${encodeURIComponent(row.name)}&owner=eq.${encodeURIComponent(row.owner||'')}`);
     g.subTasks.splice(gIdx, 1);
     SB_CACHE.global = g;
-    _prevGlobal = JSON.parse(JSON.stringify(g));
+    _prevGlobal = copyRows(g);
     renderSubTaskList();
     showToast('Deleted ✓', 'success');
   } catch(e) { showToast('Delete failed: ' + e.message, 'error'); }
@@ -6800,7 +6864,7 @@ async function saveEditUsername() {
       g.entries.forEach(e => { if (e.auditor === oldAuditorName) e.auditor = newName; });
       await sbApi('PATCH', 'due_dates?' + who, { body: { auditor: newName } });
       (g.dueDates||[]).forEach(d => { if (d.auditor === oldAuditorName) d.auditor = newName; });
-      _prevGlobal = JSON.parse(JSON.stringify(g));
+      _prevGlobal = copyRows(g);
       msg.style.color='green';
       msg.textContent = '✓ Migrated ' + moved + ' records from "' + oldAuditorName + '" → "' + newName + '"';
       setTimeout(() => { closeEditUsernameModal(); renderUserList(); showToast('✓ Done — ' + moved + ' records migrated', 'success'); }, 1200);
@@ -7324,6 +7388,8 @@ async function exportVisualPDF() {
   if (btn) { btn.disabled = true; btn.textContent = 'Generating PDF…'; }
 
   try {
+    await loadLib(() => window.html2canvas, 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadLib(() => window.jspdf, 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     var { jsPDF } = window.jspdf;
     var page = document.getElementById('page-visualReports');
 
@@ -8653,7 +8719,7 @@ function renderDueDateList() {
   document.getElementById('dd-list-table').innerHTML = `
     <table>
       <thead><tr><th>Auditor</th><th>Company</th><th>Task Type</th><th>Month</th><th>Frequency</th><th>Due Date</th><th>Remark</th><th style="width:80px"></th></tr></thead>
-      <tbody>${rows.map(d => {
+      ${longBody(rows, d => {
         const dd = new Date(d.dueDate); dd.setHours(0,0,0,0);
         const overdue = dd < today;
         const canEdit   = isAdmin || d.auditor === myName;
@@ -8672,7 +8738,7 @@ function renderDueDateList() {
           <td>${d.remark||'—'}</td>
           <td>${actions}</td>
         </tr>`;
-      }).join('')}</tbody>
+      }, 'dd-list-table')}
     </table>`;
 }
 
@@ -8967,7 +9033,7 @@ function renderDueDateReport() {
   document.getElementById('ddr-record-count').textContent = `${filtered.length} records`;
 
   const firmHeader = isAdmin ? '<th>Firm</th>' : '';
-  const rows = filtered.map(r => {
+  const rowHtml = r => {
     const statusBadge = r.status === 'Completed'
       ? `<span class="due-badge-completed">✓ Completed</span>`
       : r.status === 'Overdue'
@@ -8990,7 +9056,7 @@ function renderDueDateReport() {
       <td>${ageingCell}</td>
       <td>${statusBadge}</td>
     </tr>`;
-  }).join('');
+  };
 
   document.getElementById('ddr-table').innerHTML = `
     <table>
@@ -8999,7 +9065,7 @@ function renderDueDateReport() {
         <th>Auditor</th><th>Company</th><th>Task Type</th><th>Month</th>
         <th>Sub Task</th><th>Start Date</th><th>Due Date</th><th>Ageing</th><th>Status</th>
       </tr></thead>
-      <tbody>${rows}</tbody>
+      ${longBody(filtered, rowHtml, 'ddr-table')}
     </table>`;
 }
 
@@ -9699,9 +9765,37 @@ function fmtDate(d) { if(!d) return '—'; const [y,m,day]=d.split('-'); return 
 function emptyState(msg) {
   return `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg><p>${msg}</p></div>`;
 }
-function renderTable(headers, rows) {
-  return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function renderTable(headers, rows, cells, host) {
+  return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>${longBody(rows, r => `<tr>${(cells ? cells(r) : r).map(c=>`<td>${c}</td>`).join('')}</tr>`, host)}</table>`;
 }
+// Long lists are drawn in parts. All records are still there: scroll down and the next ones appear.
+const _longLists = new Map();
+let _longId = 0;
+function longBody(rows, rowHtml, host) {
+  const el = host && document.getElementById(host), old = el ? el.querySelectorAll('tbody tr').length : 0;
+  const n = Math.max(80, old);          // after an edit, stay at the same place in the list
+  if (rows.length <= n + 20) return `<tbody>${rows.map(rowHtml).join('')}</tbody>`;
+  _longLists.forEach((v, k) => { if (!document.querySelector(`tbody[data-long="${k}"]`)) _longLists.delete(k); });
+  _longLists.set(String(++_longId), { rows, rowHtml, at: n });
+  return `<tbody data-long="${_longId}">${rows.slice(0, n).map(rowHtml).join('')}</tbody>`;
+}
+let _longTick = 0;
+function growLongLists() {
+  if (_longTick) return;
+  _longTick = requestAnimationFrame(() => {
+    _longTick = 0;
+    document.querySelectorAll('.page.active tbody[data-long]').forEach(b => {
+      const l = _longLists.get(b.dataset.long);
+      if (!l || !b.offsetParent || b.getBoundingClientRect().bottom > innerHeight + 1500) return;
+      b.insertAdjacentHTML('beforeend', l.rows.slice(l.at, l.at + 150).map(l.rowHtml).join(''));
+      l.at += 150;
+      if (l.at >= l.rows.length) { _longLists.delete(b.dataset.long); b.removeAttribute('data-long'); }
+      else growLongLists();
+    });
+  });
+}
+document.addEventListener('scroll', growLongLists, { capture: true, passive: true });
+window.addEventListener('resize', growLongLists);
 
 let toastTimer;
 function showToast(msg, type='success') {
@@ -9764,9 +9858,7 @@ async function loadTickets(force=false) {
 
 // ── Init tickets page ──
 async function initTickets() {
-  showLoading('Loading tickets…', '');
-  await loadTickets();
-  hideLoading();
+  if (!_tktLoaded) { showLoading('Loading tickets…', ''); await loadTickets(); hideLoading(); }
   // Populate assigned filter
   const users = getUsers().filter(u => !['admin','hr'].includes(u.role) && !u.disabled && u.auditorName).map(u => u.auditorName).sort();
   const asel = document.getElementById('tkt-f-assigned');
@@ -9961,6 +10053,7 @@ async function deleteTicket(id) {
       const gl = getGlobal();
       const hadEntry = gl.entries.some(e => e.id === stableEntryId);
       if (hadEntry) {
+        _wantDelete.add(stableEntryId);
         gl.entries = gl.entries.filter(e => e.id !== stableEntryId);
         await saveGlobal(gl);
       }
@@ -10287,7 +10380,8 @@ function showMyProfile() {
   _renderProfileModal(rec);
 
   // Also reload fresh data in background
-  loadAllFromSupabase().then(function() {
+  loadDetails().then(function() {
+    if (!currentUser) return;
     var g2   = getGlobal();
     var rows2 = g2.auditorDetails || [];
     var rec2  = _findProfileRec(rows2);
@@ -12096,7 +12190,9 @@ async function restoreFromBin(id) {
 
 const originalShowPageAssets = showPage;
 showPage = function(id) {
-  if (id === 'database') _dbLimit = 60;
+  if (id === 'database') { _dbLimit = 60; document.getElementById('db-table').innerHTML = ''; }
+  if (id === 'dueDateForm') document.getElementById('dd-list-table').innerHTML = '';
+  if (id === 'dueDateReport') document.getElementById('ddr-table').innerHTML = '';
   originalShowPageAssets(id);
   window.scrollTo(0, 0);
   closeReportSheet();
@@ -12846,11 +12942,14 @@ async function initPendingPage() {
   f.max = e.max = t;
   const m = new Date(); m.setDate(1);
   if (!document.getElementById('ps-from').value) { document.getElementById('ps-from').value = localIso(m); document.getElementById('ps-to').value = t; }
-  document.getElementById('pr-table').innerHTML = '<p style="padding:1rem;color:var(--muted);font-size:.88rem">Loading…</p>';
-  try {
-    const [info] = await Promise.all([sbApi('POST', 'rpc/tracker_push_info', { body: {} }).catch(() => null), loadAllFromSupabase()]);
-    if (info) _prHolidays = info.holidays || [];
-  } catch(_) {}
+  drawPendingPage();
+  // Then the latest entries and holidays
+  const [info] = await Promise.all([sbApi('POST', 'rpc/tracker_push_info', { body: {} }).catch(() => null),
+    Date.now() - _loadedAt < 10000 ? null : loadAllFromSupabase().catch(() => null)]);
+  if (info) _prHolidays = info.holidays || [];
+  if (currentUser && _currentPageId() === 'pendingReport') drawPendingPage();
+}
+function drawPendingPage() {
   if (!currentUser) return;
   const sel = document.getElementById('ps-person'), cur = sel.value;
   sel.innerHTML = '<option value="">Select person</option>' + prStaff().map(u => `<option value="${binText(u.username)}"${u.username === cur ? ' selected' : ''}>${binText(u.auditorName)}</option>`).join('');
