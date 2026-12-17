@@ -21,3 +21,33 @@ self.addEventListener('fetch', e => {
     }
   })());
 });
+
+// Reminder arrives, also when the app is closed
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch (err) { /* show the default text */ }
+  e.waitUntil(self.registration.showNotification(d.title || 'Task Tracker', {
+    body: d.body || 'Tap to open the app.',
+    icon: 'icon-192.png',
+    badge: 'badge-96.png',
+    tag: d.tag || 'tracker',
+    renotify: true,
+    requireInteraction: true,
+    vibrate: [200, 100, 200],
+    data: { url: d.url || './' }
+  }));
+});
+
+// Tap on the reminder: open the entry screen
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window' });
+    if (open.length) {
+      open[0].postMessage({ trackerOpen: url });
+      try { return await open[0].focus(); } catch (err) { /* open a new window below */ }
+    }
+    return self.clients.openWindow(url);
+  })());
+});

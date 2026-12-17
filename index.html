@@ -807,6 +807,27 @@
     .entry-modal-box,.dd-modal-box,.cal-popup-box{padding:1.1rem}
     .cal-popup-row{flex-wrap:wrap}
   }
+
+  /* ═══════════ PHASE 3: REMINDERS ═══════════ */
+  #rem-overlay{display:none;position:fixed;inset:0;z-index:6400;background:rgba(10,20,50,.65);align-items:center;justify-content:center;padding:1.2rem}
+  #rem-overlay.open{display:flex}
+  .rem-box{background:#fff;border-radius:18px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;padding:1.5rem 1.3rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .rem-ic{width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--navy);display:grid;place-items:center;margin:0 auto 1rem}
+  .rem-ic svg{width:30px;height:30px}
+  .rem-t{font-size:1.2rem;font-weight:700;color:var(--navy);text-align:center}
+  .rem-s{font-size:.92rem;color:var(--muted);text-align:center;line-height:1.6;margin:.4rem 0 1.2rem}
+  .rem-acts{display:flex;flex-direction:column;gap:.6rem}
+  .rem-acts .qe-btn{flex:none;width:100%}
+  .rem-day{display:flex;align-items:center;gap:.5rem;padding:.6rem 0;border-top:1px solid var(--border)}
+  .rem-day strong{flex:1;font-size:.95rem;color:var(--navy)}
+  .rem-day button{min-height:44px;padding:.4rem .8rem;border-radius:10px;border:none;background:var(--navy);color:#fff;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+  .rem-day button.line{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+  .rem-link{display:block;margin:.9rem auto 0;min-height:40px;background:none;border:none;font-family:inherit;font-size:.85rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .btn-rem{display:none;align-items:center;gap:.5rem;width:100%;min-height:42px;background:none;border:none;color:rgba(255,255,255,.75);font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;text-align:left}
+  .btn-rem svg{width:17px;height:17px}
+  .on-phone .btn-rem{display:flex}
+  .rp-line{display:flex;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
+  .rp-line:last-child{border-bottom:none}.rp-line span{flex:0 0 110px;color:var(--muted)}.rp-line strong{flex:1;font-weight:600;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1091,6 +1112,9 @@
         <button class="nav-item admin-only" onclick="showPage('accessMgmt')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Access Management
         </button>
+        <button class="nav-item admin-only" onclick="showPage('reminders')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>Reminders &amp; Holidays
+        </button>
         <button class="nav-item admin-only" onclick="showPage('dataSafety')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Backup &amp; Recycle Bin
         </button>
@@ -1098,6 +1122,7 @@
     </nav>
     <div class="sidebar-footer">
       <button type="button" class="btn-install" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App</button>
+      <button type="button" class="btn-rem" onclick="remStatus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>Reminders</button>
       <button class="btn-logout" onclick="doLogout()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Sign Out
       </button>
@@ -2450,6 +2475,21 @@
     </div>
 
 
+    <!-- ═══ REMINDERS & HOLIDAYS (admin) ═══ -->
+    <div class="page" id="page-reminders">
+      <div class="card"><div class="card-title">Reminder Status</div><div id="rp-status"></div></div>
+      <div class="card">
+        <div class="card-title">Holidays</div>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem">No reminder is sent on Sundays and on these days.</p>
+        <div class="master-add"><input type="date" id="rp-day"><input type="text" id="rp-name" placeholder="Holiday name"><button class="btn-add" onclick="saveHoliday()">+ Add</button></div>
+        <div class="table-wrap" id="rp-holidays"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between"><span>Who has reminders on</span><span id="rp-count" style="font-size:.78rem;font-weight:500;color:var(--muted)"></span></div>
+        <div class="table-wrap" id="rp-devices"></div>
+      </div>
+    </div>
+
     <!-- ═══ BACKUP & RECYCLE BIN (admin) ═══ -->
     <div class="page" id="page-dataSafety">
       <div class="card">
@@ -2534,6 +2574,9 @@
 
 <!-- QUICK ENTRY -->
 <div id="qe-overlay"><div class="qe-box" id="qe-box"></div></div>
+
+<!-- REMINDER -->
+<div id="rem-overlay"><div class="rem-box" id="rem-box"></div></div>
 
 <!-- INSTALL STEPS -->
 <div class="modal-backdrop" id="install-modal" style="display:none;z-index:9100" onclick="if(event.target===this)this.style.display='none'">
@@ -3353,6 +3396,7 @@ async function deleteUser(username) {
 }
 
 function doLogout() {
+  remForget();
   currentUser = null;
   localStorage.removeItem('dtt_session');
   localStorage.removeItem('dtt_last_page'); // will default to Task Form on next login
@@ -3456,10 +3500,12 @@ function initApp() {
   const safePage = (adminOnly.includes(lastPage) && currentUser.role !== 'admin') ? 'form' : lastPage;
   showPage(safePage);
   // Opened from a reminder or the app shortcut: go straight to the entry
-  if (new URLSearchParams(location.search).has('entry')) {
+  if (/[?&](entry|page)=/.test(location.search)) {
+    const link = location.search;
     history.replaceState(null, '', location.pathname);
-    openQuickEntry();
+    openTrackerLink(link);
   }
+  remStart();
   // Start announcement scheduler — check for active announcements every minute
   // Small delay so data is fully ready before first check
   setTimeout(() => startAnnouncementScheduler(), 1500);
@@ -3757,14 +3803,14 @@ document.addEventListener('click', e => {
 // ═══════════════════════════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════════════════════════
-const pageTitles={dataSafety:'Backup & Recycle Bin',companyGroups:'Company Groups',attendance:'Attendance',ownerReport:'Task Status Report',tickets:'Ticket System',dashboard:'Dashboard',form:'Task Form',database:'Database',daily:'Daily Report',calendar:'Calendar',master:'Master Data',dueDateForm:'Due Date Form',dueDateReport:'Due Date Report',weeklyReport:'Weekly Planning Report',leaveForm:'Leave Management',visualReports:'MIS Report',announcements:'Announcements',parties:'Parties',auditorDetails:'Auditor Details',accessMgmt:'Access Management',assets:'Asset Management'};
+const pageTitles={reminders:'Reminders & Holidays',dataSafety:'Backup & Recycle Bin',companyGroups:'Company Groups',attendance:'Attendance',ownerReport:'Task Status Report',tickets:'Ticket System',dashboard:'Dashboard',form:'Task Form',database:'Database',daily:'Daily Report',calendar:'Calendar',master:'Master Data',dueDateForm:'Due Date Form',dueDateReport:'Due Date Report',weeklyReport:'Weekly Planning Report',leaveForm:'Leave Management',visualReports:'MIS Report',announcements:'Announcements',parties:'Parties',auditorDetails:'Auditor Details',accessMgmt:'Access Management',assets:'Asset Management'};
 
 // Report pages that are subject to leader-level access control
 const REPORT_PAGES = ['ownerReport','dueDateReport','weeklyReport','daily','visualReports','calendar','database','attendance','leaveForm'];
 
 function showPage(id) {
   // Admin-only pages: always block for non-admins
-  const adminOnly = ['accessMgmt','announcements','companyGroups','dataSafety'];
+  const adminOnly = ['accessMgmt','announcements','companyGroups','dataSafety','reminders'];
   if (!currentUser || (currentUser.role !== 'admin' && adminOnly.includes(id))) {
     showToast('Admin access required.', 'error');
     id = 'dashboard';
@@ -3778,7 +3824,7 @@ function showPage(id) {
   document.querySelectorAll('.nav-item').forEach(n=>{
     const txt = n.textContent.trim().toLowerCase();
     if((id==='dashboard'&&txt.includes('dashboard'))||(id==='form'&&txt.includes('new'))||(id==='database'&&txt.includes('database'))||
-       (id==='summary'&&txt.includes('summary'))||(id==='daily'&&txt.includes('daily'))||(id==='calendar'&&txt.includes('calendar'))||(id==='master'&&txt.includes('master'))||(id==='dueDateForm'&&txt.includes('due date f'))||(id==='dueDateReport'&&txt.includes('due date r'))||(id==='weeklyReport'&&txt.includes('weekly'))||(id==='leaveForm'&&txt.includes('leave'))||(id==='accessMgmt'&&txt.includes('access'))||(id==='dataSafety'&&txt.includes('recycle'))||(id==='visualReports'&&txt.includes('visual'))||(id==='announcements'&&txt.includes('announce'))||(id==='parties'&&txt.includes('parties'))||(id==='auditorDetails'&&txt.includes('auditors'))||(id==='assets'&&txt.includes('asset')))
+       (id==='summary'&&txt.includes('summary'))||(id==='daily'&&txt.includes('daily'))||(id==='calendar'&&txt.includes('calendar'))||(id==='master'&&txt.includes('master'))||(id==='dueDateForm'&&txt.includes('due date f'))||(id==='dueDateReport'&&txt.includes('due date r'))||(id==='weeklyReport'&&txt.includes('weekly'))||(id==='leaveForm'&&txt.includes('leave'))||(id==='accessMgmt'&&txt.includes('access'))||(id==='dataSafety'&&txt.includes('recycle'))||(id==='reminders'&&txt.includes('reminder'))||(id==='visualReports'&&txt.includes('visual'))||(id==='announcements'&&txt.includes('announce'))||(id==='parties'&&txt.includes('parties'))||(id==='auditorDetails'&&txt.includes('auditors'))||(id==='assets'&&txt.includes('asset')))
       n.classList.add('active');
   });
   document.getElementById('page-title').textContent = pageTitles[id];
@@ -3835,6 +3881,7 @@ function showPage(id) {
   if(id==='leaveForm') initLeaveForm();
   if(id==='accessMgmt') initAccessMgmt();
   if(id==='dataSafety') loadRecycleBin();
+  if(id==='reminders') loadReminderPage();
   if(id==='master') {
     // Default tab: Company→Task→Sub Task for all
     const defaultTab = 'subtasks';
@@ -10999,7 +11046,7 @@ function toggleNavGroup(name) {
 function _navAutoExpand(pageId) {
   var reportPages = ['ownerReport','dueDateReport','weeklyReport','attendance','daily','visualReports','calendar'];
   var detailPages = ['parties','auditorDetails'];
-  var settingPages = ['announcements','companyGroups','master','dataSafety'];
+  var settingPages = ['announcements','companyGroups','master','dataSafety','reminders'];
   var grp = reportPages.indexOf(pageId)>=0 ? 'reports' : (detailPages.indexOf(pageId)>=0 ? 'details' : (settingPages.indexOf(pageId)>=0 ? 'settings' : null));
   if (grp && !_navGroupState[grp]) toggleNavGroup(grp);
 }
@@ -12240,6 +12287,7 @@ showPage = function(id) {
   updatePhoneNav(_currentPageId());
   countPhoneFilters();
   if (id === 'form') updateQeBanner();
+  if (_remOnLeavePage && _currentPageId() !== 'leaveForm') { _remOnLeavePage = false; remCheck(); }
   if (id === 'assets') {
     setTimeout(() => {
       initAssetForm();
@@ -12321,7 +12369,7 @@ function openQuickEntry(date) {
   qeRender();
 }
 function qeHasWork() { return qe && !qe.saved && (qe.company || qe.manual || qe.files.length); }
-function qeHide() { document.getElementById('qe-overlay').classList.remove('open'); updateQeBanner(); }
+function qeHide() { document.getElementById('qe-overlay').classList.remove('open'); updateQeBanner(); setTimeout(remCheck, 300); }
 function closeQuickEntry() {
   if (qe.busy) { showToast('Please wait, the file is uploading', 'error'); return; }
   if (qeHasWork() && !confirm('Close without saving this entry?')) return;
@@ -12693,6 +12741,248 @@ async function installApp() {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(e => console.warn('App files missing:', e.message)));
 }
+// ═══════════════════════════════════════════════════════
+// PHASE 3 — REMINDERS (phones only)
+// ═══════════════════════════════════════════════════════
+const REM_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>';
+let _remInfo = null, _remTimer = null, _remBusy = false, _remOnLeavePage = false;
+
+function isMobileDevice() { return isIphone() || /Android/.test(navigator.userAgent); }
+function remEl() { return document.getElementById('rem-overlay'); }
+function remShow(html) { document.getElementById('rem-box').innerHTML = html; remEl().classList.add('open'); }
+function remHide() { remEl().classList.remove('open'); }
+function remNow() { return new Date(); }
+function remDayName(iso) { const d = new Date(iso + 'T00:00:00'); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + DD_MONTH_NAMES[d.getMonth()]; }
+
+// Called after login
+async function remStart() {
+  document.body.classList.toggle('on-phone', isMobileDevice());
+  if (!isMobileDevice()) return;
+  try { _remInfo = await sbApi('POST', 'rpc/tracker_push_info', { body: {} }); }
+  catch(e) { _remInfo = null; console.warn('Reminders are not set up yet:', e.message); return; }
+  remSync();
+  if (_remTimer) clearInterval(_remTimer);
+  _remTimer = setInterval(remTick, 60000);
+  remCheck();
+}
+function remStop() { if (_remTimer) clearInterval(_remTimer); _remTimer = null; _remInfo = null; _remOnLeavePage = false; remHide(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) remCheck(); });
+
+// 1 = from 6:00 PM, 2 = from 6:30 PM, 0 = not now
+function remSlot() { const n = remNow(), m = n.getHours() * 60 + n.getMinutes(); return m >= 1080 && m < 1110 ? 1 : m >= 1110 && m < 1140 ? 2 : 0; }
+function remSlotKey() { return 'dtt_rem_' + currentUser.username + '_' + localIso(remNow()) + '_' + remSlot(); }
+function remTick() { if (currentUser && remSlot() && !localStorage.getItem(remSlotKey())) remCheck(); }
+
+// Asks the database, so an entry made on the computer also counts
+async function remFacts() {
+  const who = encodeURIComponent(currentUser.auditorName);
+  const back = remNow(); back.setDate(back.getDate() - ENTRY_BACK_DAYS);
+  const [recent, first, leaves] = await Promise.all([
+    sbApi('GET', 'entries?select=date&auditor=eq.' + who + '&date=gte.' + localIso(back)),
+    sbApi('GET', 'entries?select=date&auditor=eq.' + who + '&order=date.asc&limit=1'),
+    sbApi('GET', 'leaves?select=leave_date,leave_date_end,leave_type&auditor_name=eq.' + who)
+  ]);
+  const done = new Set(recent.map(e => String(e.date).slice(0, 10)));
+  const off = iso => new Date(iso + 'T00:00:00').getDay() === 0
+    || (_remInfo.holidays || []).some(h => h.day === iso)
+    || leaves.some(l => l.leave_type === 'Full Day' && iso >= l.leave_date && iso <= (l.leave_date_end || l.leave_date));
+  const missing = [];
+  const firstDay = first.length ? String(first[0].date).slice(0, 10) : null;   // new users are not asked for days before they joined
+  for (let i = ENTRY_BACK_DAYS; i >= 1; i--) {
+    const d = remNow(); d.setDate(d.getDate() - i); const iso = localIso(d);
+    if (firstDay && iso > firstDay && iso >= _remInfo.start_date && !done.has(iso) && !off(iso)) missing.push(iso);
+  }
+  const today = localIso(remNow());
+  return { missing, todayPending: !done.has(today) && !off(today) };
+}
+
+function remFree() {
+  return currentUser && _remInfo && isMobileDevice() && !document.hidden
+    && !document.getElementById('qe-overlay').classList.contains('open')
+    && document.getElementById('install-modal').style.display === 'none'
+    && !(_remOnLeavePage && _currentPageId() === 'leaveForm');
+}
+async function remCheck() {
+  if (_remBusy || !remFree()) return;
+  if (currentUser.role === 'admin' || !currentUser.auditorName) { remAsk(); return; }
+  _remBusy = true;
+  const user = currentUser.username;
+  try {
+    const f = await remFacts();
+    if (!remFree() || currentUser.username !== user) return;
+    if (f.missing.length) { remGate(f.missing); return; }
+    if (remEl().dataset.kind === 'gate') remHide();
+    const slot = remSlot();
+    if (slot && f.todayPending && !localStorage.getItem(remSlotKey())) { remPopup(slot); return; }
+    if (!f.todayPending && remEl().dataset.kind === 'today') remHide();
+    if (!remEl().classList.contains('open')) remAsk();
+  } catch(e) { console.warn('Reminder check skipped:', e.message); }   // never block anyone because of slow internet
+  finally { _remBusy = false; }
+}
+
+// Past days: must be filled or marked as leave
+function remGate(days) {
+  remEl().dataset.kind = 'gate';
+  remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">${days.length === 1 ? 'An entry is missing' : days.length + ' entries are missing'}</div>
+    <div class="rem-s">Add the entry or mark your leave to continue.</div>
+    ${days.map(d => `<div class="rem-day"><strong>${remDayName(d)}</strong><button class="line" onclick="remLeave('${d}')">On leave</button><button onclick="remEntry('${d}')">Add entry</button></div>`).join('')}
+    <div class="rem-s" style="margin:.9rem 0 0;font-size:.82rem">Was the office closed? Ask your admin to add the holiday.</div>
+    <button class="rem-link" onclick="remHide();doLogout()">Sign out</button>`);
+}
+// Today, 6:00 and 6:30 PM
+function remPopup(slot) {
+  remEl().dataset.kind = 'today';
+  remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">${slot === 1 ? "Today's entry is pending" : 'Your entry is still pending'}</div>
+    <div class="rem-s">${slot === 1 ? 'Add it now in a few taps.' : 'This is the last reminder for today.'}</div>
+    <div class="rem-acts"><button class="qe-btn gold" onclick="remSeen();remEntry('${localIso(remNow())}')">Add entry now</button>
+    <button class="qe-btn line" onclick="remSeen();remHide()">${slot === 1 ? 'Remind me after 30 minutes' : 'Close'}</button></div>`);
+}
+function remSeen() { if (remSlot()) localStorage.setItem(remSlotKey(), '1'); }
+function remEntry(day) { _remOnLeavePage = false; remHide(); openQuickEntry(day); }
+function remLeave(day) {
+  remHide(); _remOnLeavePage = true;
+  showPage('leaveForm');
+  selectLeaveType('Full Day');
+  document.getElementById('leave-date').value = day; updateLeaveDayLabel();
+}
+
+// ── Allow notifications ──
+function remCanPush() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+async function remReg() {
+  return Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('App files are not ready. Close the app and open it again.')), 8000))]);
+}
+function remKeyBytes(s) { const t = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(t, c => c.charCodeAt(0)); }
+async function remSubscribe() {
+  if (!_remInfo || !_remInfo.public_key) throw new Error('The reminder server is not ready yet');
+  const reg = await remReg(), want = remKeyBytes(_remInfo.public_key);
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && sub.options && sub.options.applicationServerKey) {
+    const have = new Uint8Array(sub.options.applicationServerKey);
+    if (have.length !== want.length || have.some((b, i) => b !== want[i])) { await sub.unsubscribe(); sub = null; }
+  }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
+  const j = sub.toJSON();
+  await sbApi('POST', 'rpc/tracker_push_subscribe', { body: { p_username: currentUser.username, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_label: isIphone() ? 'iPhone' : 'Android' } });
+  localStorage.setItem('dtt_push_endpoint', j.endpoint);
+  return j.endpoint;
+}
+// Already allowed: keep this phone registered for the person who is signed in
+async function remSync() {
+  if (!remCanPush() || Notification.permission !== 'granted') return;
+  try { await remSubscribe(); } catch(e) { console.warn('Reminder registration:', e.message); }
+}
+function remAsk() {
+  if (!_remInfo || !_remInfo.public_key || remEl().classList.contains('open') || sessionStorage.getItem('dtt_rem_asked')) return;
+  const admin = currentUser.role === 'admin';
+  const when = admin ? 'Get the list of pending names at 7:00 PM.' : 'Get a reminder at 6:00 PM, only when your entry is pending.';
+  if (!remCanPush()) {
+    if (isInstalled() || !isIphone()) return;
+    sessionStorage.setItem('dtt_rem_asked', '1');
+    remEl().dataset.kind = 'ask';
+    remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">Install the app for reminders</div><div class="rem-s">iPhone sends reminders only after the app is added to your Home Screen.</div>
+      <div class="rem-acts"><button class="qe-btn gold" onclick="remHide();installApp()">Show me how</button><button class="qe-btn line" onclick="remHide()">Not now</button></div>`);
+    return;
+  }
+  if (Notification.permission !== 'default') return;
+  sessionStorage.setItem('dtt_rem_asked', '1');
+  remEl().dataset.kind = 'ask';
+  remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">Turn on reminders</div><div class="rem-s">${when}</div>
+    <div class="rem-acts"><button class="qe-btn gold" onclick="remAllow()">Turn on</button><button class="qe-btn line" onclick="remHide()">Not now</button></div>`);
+}
+async function remAllow() {
+  // Ask first: iPhone accepts this only directly after the tap
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { remStatus(); return; }
+  showLoading('Turning on…', '');
+  try { await remSubscribe(); remStatus(); }
+  catch(e) { remHide(); showToast('Reminders are not on: ' + e.message, 'error'); }
+  finally { hideLoading(); }
+}
+// Menu → Reminders
+function remStatus() {
+  closeSidebar();
+  remEl().dataset.kind = 'status';
+  const close = '<button class="qe-btn line" onclick="remHide();remCheck()">Close</button>';
+  let t, s, a = '';
+  if (!_remInfo || !_remInfo.public_key) { t = 'Reminders are not ready'; s = 'The setup is not complete yet. Please tell your admin.'; }
+  else if (!remCanPush()) { t = 'Install the app first'; s = isIphone() ? 'iPhone sends reminders only after the app is added to your Home Screen.' : 'Open this page in Chrome and install the app.'; if (!isInstalled()) a = '<button class="qe-btn gold" onclick="remHide();installApp()">Show me how</button>'; }
+  else if (Notification.permission === 'denied') { t = 'Notifications are blocked'; s = 'Open your phone Settings, find Task Tracker (or Chrome) under Apps, and allow notifications.'; }
+  else if (Notification.permission === 'default') { t = 'Reminders are off'; s = 'Turn them on to get a reminder when an entry is pending.'; a = '<button class="qe-btn gold" onclick="remAllow()">Turn on</button>'; }
+  else { t = 'Reminders are on'; s = currentUser.role === 'admin' ? 'You will get the pending names at 7:00 PM.' : 'You will get a reminder at 6:00 and 6:30 PM, only when your entry is pending.'; a = '<button class="qe-btn gold" id="rem-test" onclick="remTest()">Send a test</button>'; }
+  remShow(`<div class="rem-ic">${REM_BELL}</div><div class="rem-t">${t}</div><div class="rem-s" id="rem-msg">${s}</div><div class="rem-acts">${a}${close}</div>`);
+}
+async function remTest() {
+  const b = document.getElementById('rem-test'), m = document.getElementById('rem-msg');
+  b.disabled = true;
+  try {
+    const ep = await remSubscribe();
+    const r = await sbApi('POST', 'rpc/tracker_push_test', { body: { p_endpoint: ep } });
+    m.textContent = r === 'wait' ? 'A test was just sent. Please wait 20 seconds and try again.' : 'Test sent. The notification should arrive within a minute.';
+  } catch(e) { m.textContent = 'Test not sent: ' + e.message; }
+  b.disabled = false;
+}
+// Sign out: this phone must not get reminders for the old user
+function remForget() {
+  const ep = localStorage.getItem('dtt_push_endpoint');
+  if (ep) { localStorage.removeItem('dtt_push_endpoint'); sbApi('POST', 'rpc/tracker_push_remove', { body: { p_endpoint: ep } }).catch(() => {}); }
+  remStop();
+}
+
+// Links from notifications: ?entry=1 opens the entry, ?page=daily opens the Daily Report
+function openTrackerLink(search) {
+  const q = new URLSearchParams(search);
+  if (!currentUser) return;
+  if (q.has('entry')) { remHide(); openQuickEntry(); }
+  else if (q.get('page') === 'daily') { remHide(); loadAllFromSupabase().then(() => showPage('daily')).catch(() => showPage('daily')); }
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (e.data && e.data.trackerOpen) openTrackerLink(new URL(e.data.trackerOpen).search);
+});
+
+// ── Admin page: Reminders & Holidays ──
+async function loadReminderPage() {
+  const st = document.getElementById('rp-status'), h = document.getElementById('rp-holidays'), dv = document.getElementById('rp-devices');
+  st.textContent = 'Loading…'; h.innerHTML = ''; dv.innerHTML = '';
+  let s, info;
+  try {
+    [s, info] = await Promise.all([sbApi('POST', 'rpc/tracker_push_status', { body: {} }), sbApi('POST', 'rpc/tracker_push_info', { body: {} })]);
+  } catch(e) {
+    st.innerHTML = '<span style="color:var(--red)">' + (/PGRST202|tracker_push/.test(e.message) ? 'Reminders are not set up yet. Run 02_REMINDER_SETUP.sql in Supabase.' : 'Could not load. Check internet and open this page again.') + '</span>';
+    return;
+  }
+  const last = s.jobs.find(j => j.kind !== 'test');
+  const kinds = { first: '6:00 PM reminder', second: '6:30 PM reminder', summary: '7:00 PM list' };
+  st.innerHTML = `<div class="rp-line"><span>Server</span><strong style="color:${s.ready ? 'var(--green)' : 'var(--red)'}">${s.ready ? 'Ready' : 'Not ready'}</strong></div>
+    <div class="rp-line"><span>Pending today</span><strong>${s.pending.length ? s.pending.length + ': ' + s.pending.map(binText).join(', ') : 'Nobody'}</strong></div>
+    <div class="rp-line"><span>Last reminder</span><strong>${last ? fmtDT(last.at) + ' · ' + (kinds[last.kind] || last.kind) + ' · ' + (last.done ? (last.sent || 0) + ' sent' + (last.failed ? ', ' + last.failed + ' failed' : '') : 'server did not answer') : 'None sent yet'}</strong></div>`;
+  const on = new Map(s.devices.map(d => [d.username, d]));
+  const users = getUsers().filter(u => !u.disabled).sort((a, b) => (on.has(a.username) - on.has(b.username)) || a.name.localeCompare(b.name));
+  document.getElementById('rp-count').textContent = users.filter(u => on.has(u.username)).length + ' of ' + users.length + ' on';
+  dv.innerHTML = renderTable(['Name', 'Reminders', 'Phone', 'Last received'], users.map(u => {
+    const d = on.get(u.username);
+    return [binText(u.name), d ? '<span class="badge badge-completed">On</span>' : '<span class="badge badge-notworking">Off</span>', d ? binText(d.labels || '') : '—', d && d.last_ok ? fmtDT(d.last_ok) : '—'];
+  }));
+  h.innerHTML = info.holidays.length ? renderTable(['Date', 'Holiday', ''], info.holidays.map(x => [fmtDate(x.day), binText(x.name), `<button class="btn-filter" onclick="removeHoliday('${x.day}')">Remove</button>`])) : '<p style="color:var(--muted);font-size:.85rem">No holidays added yet.</p>';
+}
+async function saveHoliday() {
+  const d = document.getElementById('rp-day').value, n = document.getElementById('rp-name').value.trim();
+  if (!d || !n) { showToast('Select a date and type the holiday name', 'error'); return; }
+  try { await sbApi('POST', 'rpc/tracker_holiday_save', { body: { p_day: d, p_name: n } }); document.getElementById('rp-day').value = ''; document.getElementById('rp-name').value = ''; showToast('Holiday added ✓', 'success'); loadReminderPage(); }
+  catch(e) { showToast('Not added: ' + e.message, 'error'); }
+}
+async function removeHoliday(day) {
+  if (!confirm('Remove this holiday? Reminders will be sent on that day.')) return;
+  try { await sbApi('POST', 'rpc/tracker_holiday_remove', { body: { p_day: day } }); showToast('Holiday removed ✓', 'success'); loadReminderPage(); }
+  catch(e) { showToast('Not removed: ' + e.message, 'error'); }
+}
+
+// After a leave is saved, check the missing days again
+const _submitLeaveBase = submitLeave;
+submitLeave = async function() {
+  await _submitLeaveBase();
+  if (_remOnLeavePage) { _remOnLeavePage = false; setTimeout(remCheck, 600); }
+};
+
 updateInstallButton();
 setupPhoneFilters();
 
